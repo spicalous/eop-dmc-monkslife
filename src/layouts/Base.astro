@@ -1,5 +1,5 @@
 ---
-import 'bootstrap/dist/css/bootstrap.min.css'
+import '../styles/bootstrap.scss'
 import '../styles/main.scss'
 
 import { getImage } from 'astro:assets'
@@ -92,9 +92,9 @@ const socialUrl = new URL(social.src, Astro.site)
     <NavBar />
     <slot />
     <Footer />
-    {/* Registers Bootstrap's data-api behaviours (navbar collapse, dropdowns). */}
     <script>
-      import 'bootstrap'
+      import 'bootstrap/js/src/collapse.js'
+      import 'bootstrap/js/src/dropdown.js'
     </script>
   </body>
 </html>

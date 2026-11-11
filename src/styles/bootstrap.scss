@@ -1,0 +1,61 @@
+// The parts of Bootstrap the site uses, compiled from its Sass so the rest is
+// never shipped. Loaded by Base.astro ahead of main.scss.
+//
+// A Bootstrap class that does nothing is most likely missing from here: add
+// its partial below, or its key to the utilities list at the bottom. The full
+// set is in node_modules/bootstrap/scss/bootstrap.scss, in this same order.
+//
+// Bootstrap 5 is written with @import, so this file has to be too. Astro's
+// config silences the deprecation warning Sass raises for it.
+
+// Nothing sets data-bs-theme, so the dark palette would be dead weight.
+$enable-dark-mode: false;
+
+// Configuration. Emits no CSS, and everything below depends on it.
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// Base
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+
+// Layout
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+
+// Components
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions"; // the navbar's collapse
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/alert";
+
+// Helpers
+@import "bootstrap/scss/helpers/ratio";
+@import "bootstrap/scss/helpers/position"; // fixed-top
+@import "bootstrap/scss/helpers/visually-hidden";
+@import "bootstrap/scss/helpers/stretched-link";
+
+// Utilities, cut down to the groups the markup uses. Each key is one from
+// node_modules/bootstrap/scss/_utilities.scss.
+$utilities: map-get-multiple(
+  $utilities,
+  (
+    "display", // d-*
+    "justify-content",
+    "align-items",
+    "order",
+    "margin-top", // mt-*
+    "margin-bottom", // mb-*
+    "margin-start", // ms-*
+    "color", // text-*
+  )
+);
+
+@import "bootstrap/scss/utilities/api";

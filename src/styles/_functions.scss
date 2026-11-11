@@ -1,7 +1,7 @@
 @use "sass:color";
 
-// Bootstrap's own colour helpers. The site loads Bootstrap's compiled CSS rather
-// than its Sass, so these are copied here for every partial to share.
+// Bootstrap's own colour helpers. Its Sass is built on @import and cannot be
+// loaded with @use, so these are copied here for every partial to share.
 
 @function to-rgb($value) {
   @return color.channel($value, "red", $space: rgb),
