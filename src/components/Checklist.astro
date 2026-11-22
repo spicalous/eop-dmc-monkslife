@@ -1,4 +1,7 @@
 ---
+import { getLocale, pick } from '../i18n/locales'
+import { ui } from '../i18n/ui'
+
 interface Props {
   items: string[]
   /** For a white section, where the white items would vanish: they take the tint instead. */
@@ -9,10 +12,11 @@ interface Props {
 }
 
 const { items, soft = false, cross = false, class: className, ...rest } = Astro.props
+const t = pick(getLocale(Astro), ui.checklist)
 ---
 
 <ul class:list={['iop-checklist', { 'iop-checklist-soft': soft, 'iop-checklist-no': cross }, className]} {...rest}>
-  {items.map((item) => <li>{cross && <span class="visually-hidden">No </span>}{item}</li>)}
+  {items.map((item) => <li>{cross && <span class="visually-hidden">{t.no}</span>}{item}</li>)}
 </ul>
 
 <style lang="scss">

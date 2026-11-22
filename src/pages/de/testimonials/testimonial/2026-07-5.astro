@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets'
+import img2026075 from '../../../../assets/images/testimonials/2026-07-5.jpeg'
+import img2026075Image1 from '../../../../assets/images/testimonials/2026-07-5/image-1.jpeg'
+import Testimonial from '../../../../layouts/Testimonial.astro'
+---
+
+<Testimonial
+  title="Erfahrungsbericht | Heiko Elswyk"
+  heading="Heiko Elswyk"
+  description="Heiko Elswyk, der erneut teilnimmt, über Achtsamkeit, den Dhamma aus dem Mund der Mönche und die Familie, zu der die Gruppe wird."
+  detail="Teilnehmer des 11. Europäischen Ordinationsprogramms"
+  portrait={img2026075}
+  portraitAlt="Porträt von Heiko Elswyk"
+>
+  <p>
+    Ich kannte das Programm schon vom letzten Jahr. Ich wusste, was mich erwartet, weil ich schon an früheren
+    Programmen teilgenommen hatte. Ich interessiere mich schon lange für den Buddhismus, und hier gibt es einige der
+    besten Gelegenheiten, den Buddhismus und die buddhistische Tradition kennenzulernen.
+  </p>
+  <p>
+    Ich kann Achtsamkeit üben und meditieren. Wir haben hier so viele großartige Mönche, die uns den Dhamma lehren, und
+    die Gruppen sind immer nett, sodass man am Ende das Gefühl hat, eine Familie gewonnen zu haben. Wir haben auch mehr
+    Zeit, intensiv zu üben, nicht wie zu Hause, hier ist es intensiver. Und besonders bei der Zeremonie sehe ich, wie
+    viel Mühe sich alle geben, all die Laien, die helfen, den ganzen Ort mit Blumen und Zelten herzurichten, und all die
+    Arbeit dahinter. Die Mönche, die uns die ganze Zeit unterrichten, spornen mich an, mehr Einsatz in meine Praxis zu
+    stecken. Es ist viel mehr als ein normales Retreat, würde ich sagen, und deshalb bin ich wieder hier.
+  </p>
+  <p>
+    Alles über die Gesetze des Karmas: Mir gefallen die grundlegenden Schritte zur universellen Güte und wie sich alles
+    wie ein großes Puzzle aufbaut. Man kommt immer wieder auf etwas zurück, das man vorher gelernt hat, und je weiter
+    man geht, desto mehr kann man aufgreifen, und alles fügt sich wie ein großes Puzzle zusammen. Später ergibt es dann
+    mehr Sinn. Ich hatte schon Bücher über das Leben des Buddha gelesen, aber als der Ehrwürdige Vichai weitere
+    Geschichten erzählte, kamen so viele kleine Geschichten, Details und Beispiele dazu, von denen ich noch nie gehört
+    hatte. Es war etwas ganz Besonderes, von ihm über das Leben des Buddha zu hören.
+  </p>
+  <p>Das vollständige Video finden Sie <a href="https://www.youtube.com/watch?v=g1f04MWA_p4" target="_blank" rel="noopener">auf YouTube</a>.</p>
+  <Image
+    class="iop-article-img"
+    src={img2026075Image1}
+    widths={[400, 640, 900]}
+    sizes="(min-width: 768px) 44rem, 94vw"
+    format="webp"
+    alt="Ein Mönch meditiert im Schneidersitz auf einer Holzterrasse vor Felsen und Grün"
+    loading="lazy"
+    decoding="async"
+  />
+</Testimonial>

@@ -5,78 +5,130 @@ import ApplyFinale from '../../components/ApplyFinale.astro'
 import Hero from '../../components/Hero.astro'
 import JumpNav from '../../components/JumpNav.astro'
 import StickyApply from '../../components/StickyApply.astro'
+import { getLocale, pick, type Localized } from '../../i18n/locales'
+import { localizeHref } from '../../i18n/routes'
+import { ui } from '../../i18n/ui'
 import hero from '../../assets/images/2025/1765495926274-min.jpg'
 import lpRonnapop from '../../assets/images/teachers/lp-ronnapop.jpeg'
 import lpPisit from '../../assets/images/teachers/lp-pisit.png'
 import lpSander from '../../assets/images/teachers/lp-sander.jpeg'
 import lpPuttipong from '../../assets/images/teachers/lp-puttipong.jpeg'
 
+/*
+ * The teachers page in every language: src/pages/de/about/teachers.astro renders this same page at
+ * /de/about/teachers/. Each line of copy gives every language side by side.
+ */
+const locale = getLocale(Astro)
+const { alt: portraitAlt } = pick(locale, ui.portrait)
+
+const t = pick(locale, {
+  title: { en: 'Teachers - European Ordination Program', de: 'Lehrer - Europäisches Ordinationsprogramm' },
+  description: {
+    en: 'Meet the teaching monks who guide the European Ordination Program, and read about their monastic training, scholarship, and years of teaching meditation.',
+    de: 'Lernen Sie die lehrenden Mönche des Europäischen Ordinationsprogramms kennen, mit ihrer klösterlichen Ausbildung, ihrem Studium und ihren Jahren als Meditationslehrer.',
+  },
+  heroAlt: {
+    en: 'A monk giving a Dhamma talk from the front of a meditation hall, watched by participants dressed in white',
+    de: 'Ein Mönch hält vorne in einer Meditationshalle einen Dhamma-Vortrag vor weiß gekleideten Teilnehmern',
+  },
+  heroEyebrow: { en: 'European Ordination Program', de: 'Europäisches Ordinationsprogramm' },
+  heroAction: { en: 'Program details', de: 'Programmdetails' },
+  headline: {
+    en: { before: 'Meet the ', accent: 'teachers' },
+    de: { before: 'Unsere ', accent: 'Lehrer' },
+  },
+  heroLead: {
+    en: 'Meet the teaching monks who guide the program, and read about their monastic training, scholarship, and years of teaching meditation.',
+    de: 'Lernen Sie die lehrenden Mönche kennen, die das Programm begleiten, und lesen Sie über ihre klösterliche Ausbildung, ihr Studium und ihre Jahre als Meditationslehrer.',
+  },
+  jumpLabel: { en: 'Teachers on this page', de: 'Lehrer auf dieser Seite' },
+})
+
 const teachers = [
   {
     id: 'teacher-ronnapop',
-    name: 'Phra Khru Vithet Sutakom',
+    name: { en: 'Phra Khru Vithet Sutakom', de: 'Phra Khru Vithet Sutakom' },
     alias: 'Ronnapop Jotilabho',
     image: lpRonnapop,
-    alt: 'Portrait of Phra Khru Vithet Sutakom',
-    paragraphs: [
-      'Phra Khru Vithet Sutakom (Luang phi Ronnapop Jotilabho) was born on 24 July 1962. He pursued higher education in economics, earning a Bachelor of Arts in Economics from Ramkhamhaeng University, Thailand, between 1985 and 1988. Demonstrating an interest in international opportunities and technology, he later obtained a Master of Science in Management Information Systems from Strayer University in the United States (1990–1992). In addition to his secular academic background, he achieved recognition as an Advanced Dhamma Scholar in Thailand and passed the Pali Scripture Examination Level 3, reflecting his deep commitment to Buddhist scriptural studies.',
-      'On 12 July 1997, he was ordained as a Buddhist monk by the Most Venerable Phra Phrom Wachirapanyajarn, the Abbot of Wat Ratcha Orasaram Ratchaworawihan, a prestigious royal temple in Bangkok, Thailand. This marked the beginning of his dedicated monastic life within the Dhammakaya Foundation and its international outreach. Shortly after ordination, he served as a Mentor Monk in the Thai Dhammadayada Training Program from 1997 to 1998. He quickly took on roles in communication and media, heading the Internet Division of the Communication Department from 1999 to 2001. From 2002 to 2017, he contributed significantly as a Teaching Monk in the International Dhammadayada Training Program and as Head of the Dhamma Media Foreign Language Division, helping spread Buddhist teachings globally through multilingual media and training initiatives. In 2010, he was appointed Assistant Director of the International Affairs Department at the Dhammakaya Foundation in Thailand. A position he continues to hold today, overseeing international relations and outreach efforts.',
-      'Since 2019, he has served as the Abbot of Wat Phra Dhammakaya London in the United Kingdom, where he also acts as a Meditation Instructor. In this capacity, he leads the temple community, guides practitioners in Dhammakaya meditation, and promotes inner peace to all.',
-    ],
+    paragraphs: {
+      en: [
+        'Phra Khru Vithet Sutakom (Luang phi Ronnapop Jotilabho) was born on 24 July 1962. He pursued higher education in economics, earning a Bachelor of Arts in Economics from Ramkhamhaeng University, Thailand, between 1985 and 1988. Demonstrating an interest in international opportunities and technology, he later obtained a Master of Science in Management Information Systems from Strayer University in the United States (1990–1992). In addition to his secular academic background, he achieved recognition as an Advanced Dhamma Scholar in Thailand and passed the Pali Scripture Examination Level 3, reflecting his deep commitment to Buddhist scriptural studies.',
+        'On 12 July 1997, he was ordained as a Buddhist monk by the Most Venerable Phra Phrom Wachirapanyajarn, the Abbot of Wat Ratcha Orasaram Ratchaworawihan, a prestigious royal temple in Bangkok, Thailand. This marked the beginning of his dedicated monastic life within the Dhammakaya Foundation and its international outreach. Shortly after ordination, he served as a Mentor Monk in the Thai Dhammadayada Training Program from 1997 to 1998. He quickly took on roles in communication and media, heading the Internet Division of the Communication Department from 1999 to 2001. From 2002 to 2017, he contributed significantly as a Teaching Monk in the International Dhammadayada Training Program and as Head of the Dhamma Media Foreign Language Division, helping spread Buddhist teachings globally through multilingual media and training initiatives. In 2010, he was appointed Assistant Director of the International Affairs Department at the Dhammakaya Foundation in Thailand. A position he continues to hold today, overseeing international relations and outreach efforts.',
+        'Since 2019, he has served as the Abbot of Wat Phra Dhammakaya London in the United Kingdom, where he also acts as a Meditation Instructor. In this capacity, he leads the temple community, guides practitioners in Dhammakaya meditation, and promotes inner peace to all.',
+      ],
+      de: [
+        'Phra Khru Vithet Sutakom (Luang phi Ronnapop Jotilabho) wurde am 24. Juli 1962 geboren. Er studierte Wirtschaftswissenschaften und erwarb von 1985 bis 1988 einen Bachelor of Arts in Economics an der Ramkhamhaeng-Universität in Thailand. Aus Interesse an internationalen Möglichkeiten und an Technologie erwarb er später einen Master of Science in Management Information Systems an der Strayer University in den Vereinigten Staaten (1990–1992). Neben seiner weltlichen Ausbildung wurde er in Thailand als fortgeschrittener Dhamma-Gelehrter anerkannt und bestand die Pali-Schriftprüfung der Stufe 3, ein Zeichen seines tiefen Engagements für das Studium der buddhistischen Schriften.',
+        'Am 12. Juli 1997 wurde er vom Ehrwürdigsten Phra Phrom Wachirapanyajarn, dem Abt des Wat Ratcha Orasaram Ratchaworawihan, eines angesehenen königlichen Tempels in Bangkok, als buddhistischer Mönch ordiniert. Damit begann sein klösterliches Leben im Dienst der Dhammakaya-Stiftung und ihrer internationalen Arbeit. Kurz nach seiner Ordination war er von 1997 bis 1998 Mentor-Mönch im thailändischen Dhammadayada-Ausbildungsprogramm. Schon bald übernahm er Aufgaben in Kommunikation und Medien und leitete von 1999 bis 2001 die Internetabteilung der Kommunikationsabteilung. Von 2002 bis 2017 trug er als Lehrmönch im Internationalen Dhammadayada-Ausbildungsprogramm und als Leiter der fremdsprachigen Abteilung von Dhamma Media wesentlich dazu bei, die buddhistischen Lehren mit mehrsprachigen Medien und Ausbildungsangeboten weltweit zu verbreiten. 2010 wurde er zum stellvertretenden Leiter der Abteilung für internationale Angelegenheiten der Dhammakaya-Stiftung in Thailand ernannt. Diese Position hat er bis heute inne und betreut die internationalen Beziehungen und die Öffentlichkeitsarbeit.',
+        'Seit 2019 ist er Abt des Wat Phra Dhammakaya London in Großbritannien und dort auch Meditationslehrer. In dieser Funktion leitet er die Tempelgemeinschaft, begleitet Praktizierende in der Dhammakaya-Meditation und fördert den inneren Frieden aller Menschen.',
+      ],
+    },
   },
   {
     id: 'teacher-pisit',
-    name: 'Venerable Pisit Jittasutdho',
+    name: { en: 'Venerable Pisit Jittasutdho', de: 'Ehrwürdiger Pisit Jittasutdho' },
     image: lpPisit,
-    alt: 'Portrait of Venerable Pisit Jittasutdho',
-    paragraphs: [
-      'Venerable Pisit Jittasutdho earned his bachelor\'s degree from the University of Illinois at Chicago, USA. As a sophomore, he began practicing meditation regularly at the Meditation Center of Chicago, Illinois, where he also helped out as a volunteer. After graduating, he returned to Thailand and was ordained as a Theravada Buddhist monk in 2004, dedicating his life to the practice of meditation and the teaching of the Dhamma of the Lord Buddha ever since.',
-      'As an experienced Dhamma and meditation teaching monk of the Dhammakaya Temple, he has trained thousands of students and groups of meditators from more than 30 countries who have traveled to Thailand to receive his instruction. He has also taught abroad in many countries, including the United States, the United Kingdom, Germany, Switzerland, Italy, South Africa, Hong Kong, Malaysia, Vietnam, Nepal, Sri Lanka, Japan, the Philippines, and Bahrain. Among the highlights of his teaching career, he taught meditation to a group of UN Representatives at the UN Headquarters in Geneva, Switzerland (2006), organized the International Dhammadayada Ordination Program for young men from various countries (2012–2014), and taught meditation to more than 5,000 people at the Light of Peace event in San Enrique, Iloilo, the Philippines (2015). He has served as a teaching monk of the World Dhammakaya Center Reception since 2017, as Head of the Temple Stay Cultural Exchange Program at the Dhammakaya Temple since 2018, and has organized the \'Mindfulness & Relaxation Online Course\', or \'Mind On\', since 2019.',
-      'He is currently based in London as a teaching monk of the Dhammakaya International Society of the United Kingdom. Since the end of 2016, he has also led a free live Dhamma talk and meditation session on Facebook every Sunday, sharing the practice of meditation with audiences around the world.',
-    ],
+    paragraphs: {
+      en: [
+        "Venerable Pisit Jittasutdho earned his bachelor's degree from the University of Illinois at Chicago, USA. As a sophomore, he began practicing meditation regularly at the Meditation Center of Chicago, Illinois, where he also helped out as a volunteer. After graduating, he returned to Thailand and was ordained as a Theravada Buddhist monk in 2004, dedicating his life to the practice of meditation and the teaching of the Dhamma of the Lord Buddha ever since.",
+        "As an experienced Dhamma and meditation teaching monk of the Dhammakaya Temple, he has trained thousands of students and groups of meditators from more than 30 countries who have traveled to Thailand to receive his instruction. He has also taught abroad in many countries, including the United States, the United Kingdom, Germany, Switzerland, Italy, South Africa, Hong Kong, Malaysia, Vietnam, Nepal, Sri Lanka, Japan, the Philippines, and Bahrain. Among the highlights of his teaching career, he taught meditation to a group of UN Representatives at the UN Headquarters in Geneva, Switzerland (2006), organized the International Dhammadayada Ordination Program for young men from various countries (2012–2014), and taught meditation to more than 5,000 people at the Light of Peace event in San Enrique, Iloilo, the Philippines (2015). He has served as a teaching monk of the World Dhammakaya Center Reception since 2017, as Head of the Temple Stay Cultural Exchange Program at the Dhammakaya Temple since 2018, and has organized the 'Mindfulness & Relaxation Online Course', or 'Mind On', since 2019.",
+        'He is currently based in London as a teaching monk of the Dhammakaya International Society of the United Kingdom. Since the end of 2016, he has also led a free live Dhamma talk and meditation session on Facebook every Sunday, sharing the practice of meditation with audiences around the world.',
+      ],
+      de: [
+        'Der Ehrwürdige Pisit Jittasutdho erwarb seinen Bachelor an der University of Illinois in Chicago, USA. Im zweiten Studienjahr begann er, regelmäßig im Meditation Center of Chicago in Illinois zu meditieren, wo er auch ehrenamtlich mithalf. Nach seinem Abschluss kehrte er nach Thailand zurück und wurde 2004 als Theravada-Mönch ordiniert. Seitdem widmet er sein Leben der Meditation und der Lehre des Dhamma des Buddha.',
+        'Als erfahrener Dhamma- und Meditationslehrer des Dhammakaya-Tempels hat er Tausende von Studierenden und Meditationsgruppen aus mehr als 30 Ländern unterrichtet, die nach Thailand gereist sind, um bei ihm zu lernen. Er hat auch in vielen anderen Ländern gelehrt, darunter in den Vereinigten Staaten, Großbritannien, Deutschland, der Schweiz, Italien, Südafrika, Hongkong, Malaysia, Vietnam, Nepal, Sri Lanka, Japan, auf den Philippinen und in Bahrain. Zu den Höhepunkten seiner Lehrtätigkeit gehören ein Meditationskurs für eine Gruppe von UN-Vertretern am UN-Sitz in Genf (2006), die Organisation des Internationalen Dhammadayada-Ordinationsprogramms für junge Männer aus verschiedenen Ländern (2012–2014) und eine Meditation mit mehr als 5.000 Menschen bei der Veranstaltung „Light of Peace“ in San Enrique, Iloilo, auf den Philippinen (2015). Seit 2017 ist er Lehrmönch beim Empfang des World Dhammakaya Center, seit 2018 leitet er das Kulturaustauschprogramm „Temple Stay“ am Dhammakaya-Tempel, und seit 2019 organisiert er den „Mindfulness & Relaxation Online Course“, kurz „Mind On“.',
+        'Heute lebt er in London als Lehrmönch der Dhammakaya International Society of the United Kingdom. Seit Ende 2016 leitet er außerdem jeden Sonntag einen kostenlosen Live-Dhamma-Vortrag mit Meditation auf Facebook und teilt die Meditationspraxis mit Menschen auf der ganzen Welt.',
+      ],
+    },
   },
   {
     id: 'teacher-sander',
-    name: 'Venerable Sander Khemadhammo',
+    name: { en: 'Venerable Sander Khemadhammo', de: 'Ehrwürdiger Sander Khemadhammo' },
     image: lpSander,
-    alt: 'Portrait of Venerable Sander Khemadhammo',
-    paragraphs: [
-      'Luang phi Sander Khemadhammo was born in 1978 in Amsterdam, The Netherlands. He graduated M.A. in Organizational Psychology. During his student years, he followed an introductory meditation course in a Dhammakaya meditation center and started volunteering in the European meditation centers during university breaks. After his studies, he began working as a full-time volunteer for the Dhammakaya Foundation in Thailand. Having studied Thai language for two years, he decided to ordain in the monkhood. In 2012, he moved to the Dhammakaya meditation center in Belgium, and in 2017, he moved to Wat Phra Dhammakaya Netherlands, where he now lives and teaches most of the time.',
-      'He is building a bridge between the Thai community and Dutch society, and works to introduce the unique method of Dhammakaya meditation in the Netherlands.',
-    ],
+    paragraphs: {
+      en: [
+        'Luang phi Sander Khemadhammo was born in 1978 in Amsterdam, The Netherlands. He graduated M.A. in Organizational Psychology. During his student years, he followed an introductory meditation course in a Dhammakaya meditation center and started volunteering in the European meditation centers during university breaks. After his studies, he began working as a full-time volunteer for the Dhammakaya Foundation in Thailand. Having studied Thai language for two years, he decided to ordain in the monkhood. In 2012, he moved to the Dhammakaya meditation center in Belgium, and in 2017, he moved to Wat Phra Dhammakaya Netherlands, where he now lives and teaches most of the time.',
+        'He is building a bridge between the Thai community and Dutch society, and works to introduce the unique method of Dhammakaya meditation in the Netherlands.',
+      ],
+      de: [
+        'Luang phi Sander Khemadhammo wurde 1978 in Amsterdam in den Niederlanden geboren. Er schloss einen Master in Organisationspsychologie ab. Während des Studiums besuchte er einen Einführungskurs in Meditation in einem Dhammakaya-Meditationszentrum und half in den Semesterferien ehrenamtlich in den europäischen Meditationszentren mit. Nach dem Studium arbeitete er als Vollzeit-Freiwilliger für die Dhammakaya-Stiftung in Thailand. Nachdem er zwei Jahre Thai gelernt hatte, entschied er sich, Mönch zu werden. 2012 zog er in das Dhammakaya-Meditationszentrum in Belgien und 2017 in den Wat Phra Dhammakaya Netherlands, wo er heute die meiste Zeit lebt und lehrt.',
+        'Er baut eine Brücke zwischen der thailändischen Gemeinschaft und der niederländischen Gesellschaft und setzt sich dafür ein, die besondere Methode der Dhammakaya-Meditation in den Niederlanden bekannt zu machen.',
+      ],
+    },
   },
   {
     id: 'teacher-puttipong',
-    name: 'Venerable Puttipong Varajoto',
+    name: { en: 'Venerable Puttipong Varajoto', de: 'Ehrwürdiger Puttipong Varajoto' },
     image: lpPuttipong,
-    alt: 'Portrait of Venerable Puttipong Varajoto',
-    paragraphs: [
-      'Venerable Puttipong Varajoto was born in 1984, Bangkok Thailand. He graduated Bachelor\'s Degree in Tourism and Hotel Management from Mahasarakham University, Thailand. After four years of working in Germany, he has decided to go back to Thailand to enter monkhood to create good karma to share with his parents. During his time in monkhood, he learnt that being a monk is not only an exceptional way to train both body and mind but also a means to elevate one\'s life, benefiting both oneself and others simultaneously.',
-      'Currently, he is dedicated to fostering a network of virtuous people by organizing meditation activities, both online and through retreats. He is now residing in Wat Phra Dhammakaya Berlin. His work is driven by the belief that genuine happiness and wisdom everyone seeks come from within, reachable by anyone through inner practice.',
-    ],
+    paragraphs: {
+      en: [
+        "Venerable Puttipong Varajoto was born in 1984, Bangkok Thailand. He graduated Bachelor's Degree in Tourism and Hotel Management from Mahasarakham University, Thailand. After four years of working in Germany, he has decided to go back to Thailand to enter monkhood to create good karma to share with his parents. During his time in monkhood, he learnt that being a monk is not only an exceptional way to train both body and mind but also a means to elevate one's life, benefiting both oneself and others simultaneously.",
+        'Currently, he is dedicated to fostering a network of virtuous people by organizing meditation activities, both online and through retreats. He is now residing in Wat Phra Dhammakaya Berlin. His work is driven by the belief that genuine happiness and wisdom everyone seeks come from within, reachable by anyone through inner practice.',
+      ],
+      de: [
+        'Der Ehrwürdige Puttipong Varajoto wurde 1984 in Bangkok, Thailand, geboren. Er schloss einen Bachelor in Tourismus- und Hotelmanagement an der Mahasarakham-Universität in Thailand ab. Nach vier Jahren Berufstätigkeit in Deutschland beschloss er, nach Thailand zurückzukehren und Mönch zu werden, um gutes Karma zu schaffen und es mit seinen Eltern zu teilen. Als Mönch erkannte er, dass das Mönchsleben nicht nur ein außergewöhnlicher Weg ist, Körper und Geist zu schulen, sondern auch das eigene Leben auf eine höhere Stufe hebt, zum Wohl von einem selbst und anderen zugleich.',
+        'Heute widmet er sich dem Aufbau eines Netzwerks tugendhafter Menschen und organisiert Meditationsangebote, online und in Retreats. Er lebt derzeit im Wat Phra Dhammakaya Berlin. Seine Arbeit beruht auf der Überzeugung, dass das wahre Glück und die Weisheit, nach denen alle suchen, aus dem Inneren kommen und für jeden durch innere Praxis erreichbar sind.',
+      ],
+    },
   },
-]
+] satisfies ({ name: Localized<string>; paragraphs: Localized<string[]> } & Record<string, unknown>)[]
 ---
 
-<Base title="Teachers - European Ordination Program"
-  description="Meet the teaching monks who guide the European Ordination Program, and read about their monastic training, scholarship, and years of teaching meditation."
-  socialImage={hero}>
+<Base title={t.title} description={t.description} socialImage={hero}>
   <Hero
     image={hero}
-    alt="A monk giving a Dhamma talk from the front of a meditation hall, watched by participants dressed in white"
+    alt={t.heroAlt}
     widths={[640, 960, 1280, 1567]}
-    eyebrow="European Ordination Program"
-    action={{ href: '/about/', label: 'Program details' }}
+    eyebrow={t.heroEyebrow}
+    action={{ href: localizeHref(locale, '/about/'), label: t.heroAction }}
     compact
   >
-    <Fragment slot="headline">Meet the <span>teachers</span></Fragment>
-    Meet the teaching monks who guide the program, and read about their monastic training, scholarship, and years
-    of teaching meditation.
+    <Fragment slot="headline">{t.headline.before}<span>{t.headline.accent}</span></Fragment>
+    {t.heroLead}
   </Hero>
 
   <JumpNav
-    label="Teachers on this page"
-    links={teachers.map((teacher) => ({ href: `#${teacher.id}`, label: teacher.name }))}
+    label={t.jumpLabel}
+    links={teachers.map((teacher) => ({ href: `#${teacher.id}`, label: teacher.name[locale] }))}
   />
 
   {teachers.map((teacher, index) => (
@@ -92,7 +144,7 @@ const teachers = [
                 widths={[320, 480, 640]}
                 sizes="(min-width: 992px) 30vw, (min-width: 768px) 40vw, 15rem"
                 format="webp"
-                alt={teacher.alt}
+                alt={portraitAlt(teacher.name[locale])}
                 loading="lazy"
                 decoding="async"
               />
@@ -100,11 +152,11 @@ const teachers = [
           </div>
           <div class="col-12 col-md-7">
             <h2 class="iop-title">
-              {teacher.name}
-              {teacher.alias && <span class="iop-title-aside">({teacher.alias})</span>}
+              {teacher.name[locale]}
+              {'alias' in teacher && <span class="iop-title-aside">({teacher.alias})</span>}
             </h2>
             <div class="iop-prose">
-              {teacher.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {teacher.paragraphs[locale].map((paragraph) => <p>{paragraph}</p>)}
             </div>
           </div>
         </div>

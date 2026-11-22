@@ -1,8 +1,12 @@
-/** Google Form used by every "Apply" button and nav link. */
+import type { Localized } from '../i18n/locales'
+
 export const FORM_LINK = 'https://forms.gle/KxcHbeLUMkrtbVQ68'
 
 /** Appended to every page title, and used as the Open Graph site name. */
-export const SITE_NAME = 'European Ordination Program'
+export const SITE_NAME: Localized<string> = {
+  en: 'European Ordination Program',
+  de: 'Europäisches Ordinationsprogramm',
+}
 
 /** Falls back to this when a page sets no description of its own. */
 export const SITE_DESCRIPTION =

@@ -1,42 +1,47 @@
 ---
 import IconBoxArrowUpRight from './icons/IconBoxArrowUpRight.astro'
 import { FORM_LINK } from '../config/site'
-import { formatDate, formatRange, lengthInDays, type Ordination } from '../data/ordinations'
+import { formatDate, formatRange, languageName, lengthInDays, type Ordination } from '../data/ordinations'
+import { getLocale, pick } from '../i18n/locales'
+import { ui } from '../i18n/ui'
 
 interface Props {
   ordination: Ordination
 }
 
 const { ordination } = Astro.props
+const locale = getLocale(Astro)
+const t = { ...pick(locale, ui.ordination), ...pick(locale, ui.apply) }
+const name = ordination.name[locale]
 ---
 
 <article class="iop-card" id={ordination.id}>
   <div class="iop-card-top">
     <span class="iop-card-flag" aria-hidden="true">{ordination.flag}</span>
-    <span class="iop-card-month">{formatDate(ordination.start, { month: 'long' })}</span>
+    <span class="iop-card-month">{formatDate(ordination.start, { month: 'long' }, locale)}</span>
   </div>
-  <h3 class="iop-card-name">{ordination.name}</h3>
-  <p class="iop-card-temple">{ordination.temple}<br>{ordination.place}</p>
+  <h3 class="iop-card-name">{name}</h3>
+  <p class="iop-card-temple">{ordination.temple}<br>{ordination.place[locale]}</p>
 
   <p class="iop-card-dates">
-    {formatRange(ordination)}
-    <span>{lengthInDays(ordination)} days</span>
+    {formatRange(ordination, locale)}
+    <span>{t.days(lengthInDays(ordination))}</span>
   </p>
 
   <div class="iop-card-ceremony">
-    <span>Ordination day</span>
-    <strong>{formatDate(ordination.ceremony, { weekday: 'long', day: 'numeric', month: 'long' })}</strong>
+    <span>{t.day}</span>
+    <strong>{formatDate(ordination.ceremony, { weekday: 'long', day: 'numeric', month: 'long' }, locale)}</strong>
   </div>
 
   <div class="iop-card-languages">
-    <span>{ordination.languages.length > 1 ? 'Languages' : 'Language'}</span>
+    <span>{ordination.languages.length > 1 ? t.languages : t.language}</span>
     <ul>
-      {ordination.languages.map((language) => <li>{language}</li>)}
+      {ordination.languages.map((code) => <li>{languageName(code, locale)}</li>)}
     </ul>
   </div>
 
   <a class="btn btn-primary iop-card-apply" href={FORM_LINK} target="_blank" rel="noopener noreferrer">
-    Apply for {ordination.name}
+    {t.forTemple(name)}
     <IconBoxArrowUpRight width="1em" height="1em" />
   </a>
 </article>

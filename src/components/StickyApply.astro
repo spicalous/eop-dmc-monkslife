@@ -1,13 +1,17 @@
 ---
 import IconBoxArrowUpRight from './icons/IconBoxArrowUpRight.astro'
 import { FORM_LINK } from '../config/site'
+import { getLocale, pick } from '../i18n/locales'
+import { ui } from '../i18n/ui'
+
+const t = pick(getLocale(Astro), ui.apply)
 ---
 
 {/* Below md the nav's Apply button is folded away, so this follows the reader between the hero and the finale. */}
 <div class="iop-sticky-apply d-md-none">
-  <span>Summer 2027 · 4 temples</span>
+  <span>{t.stickyLabel}</span>
   <a class="btn btn-primary" href={FORM_LINK} target="_blank" rel="noopener noreferrer">
-    Apply now
+    {t.stickyButton}
     <IconBoxArrowUpRight width="1em" height="1em" />
   </a>
 </div>
@@ -48,6 +52,8 @@ import { FORM_LINK } from '../config/site'
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
+      /* On a narrow phone the label wraps first, so the button keeps its shape. */
+      white-space: nowrap;
     }
   }
 

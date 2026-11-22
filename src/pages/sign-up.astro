@@ -1,33 +1,56 @@
 ---
 import Base from '../layouts/Base.astro'
+import { getLocale, pick } from '../i18n/locales'
+
+/*
+ * The sign-up page in every language: src/pages/de/sign-up.astro renders this same page at /de/sign-up/.
+ * The form itself is the English one in every language.
+ */
+const t = pick(getLocale(Astro), {
+  title: { en: 'Sign up - European Ordination Program', de: 'Anmeldung - Europäisches Ordinationsprogramm' },
+  description: {
+    en: 'Apply for the European Ordination Program and download the chanting texts you will need to memorise before the ordination ceremony.',
+    de: 'Bewerben Sie sich für das Europäische Ordinationsprogramm und laden Sie die Rezitationstexte herunter, die Sie vor der Ordinationszeremonie auswendig lernen.',
+  },
+  heading: { en: 'Sign up', de: 'Anmeldung' },
+  intro: {
+    en: 'Fill out the form below to enter into the program',
+    de: 'Füllen Sie das folgende Formular aus, um sich für das Programm anzumelden. Das Formular ist auf Englisch.',
+  },
+  formTitle: { en: 'Ordination program application form', de: 'Anmeldeformular für das Ordinationsprogramm' },
+  loading: { en: 'Loading...', de: 'Wird geladen …' },
+  afterHeading: { en: 'After signing up', de: 'Nach der Anmeldung' },
+  afterText: {
+    en: 'You will need to memorise some text for the ordination ceremony',
+    de: 'Sie müssen einige Texte für die Ordinationszeremonie auswendig lernen. Die Texte sind auf Pali, die Anweisungen dazu auf Englisch.',
+  },
+  download: { en: 'Download chanting texts', de: 'Rezitationstexte herunterladen' },
+})
 ---
 
-<Base title="Sign up - European Ordination Program"
-  description="Apply for the European Ordination Program and download the chanting texts you will need to memorise before the ordination ceremony.">
+<Base title={t.title} description={t.description}>
   <div class="container">
-    <h1 class="display-2 mt-5">Sign up</h1>
+    <h1 class="display-2 mt-5">{t.heading}</h1>
     <!--
     <p>
       Signing up for the 2024 ordination program has not yet opened. We'll keep this page updated so please check back later
       for more information!
     </p>
     -->
-    <p>Fill out the form below to enter into the program</p>
+    <p>{t.intro}</p>
     <!--
     <p><a id="english-form-link" href="javascript:void(0);">en</a> | <a id="german-form-link" href="javascript:void(0);">de</a></p>
     -->
     <iframe
       id="sign-up-form"
       src="https://docs.google.com/forms/d/e/1FAIpQLSfoLKsMTvL3W-oR4m6NXAuN77m2G9r2S-D_nVVtWNFJZwRocA/viewform"
-      title="Ordination program application form"
+      title={t.formTitle}
       width="100%" height="480" loading="lazy" style="border: 0"
-    >Loading...</iframe>
-    <h1 class="mt-5">After signing up</h1>
-    <p>
-      You will need to memorise some text for the ordination ceremony
-    </p>
+    >{t.loading}</iframe>
+    <h1 class="mt-5">{t.afterHeading}</h1>
+    <p>{t.afterText}</p>
     <ul class="mb-5">
-      <li><a href="/assets/docs/ordination-chanting.pdf">Download chanting texts</a></li>
+      <li><a href="/assets/docs/ordination-chanting.pdf">{t.download}</a></li>
       <!-- TODO finish chanting section
       <li><a href="/about/texts/#ordination-chanting-en">Online in English</a></li>
       <li><a href="/about/texts/#ordination-chanting-th">Online in Thai</a></li>

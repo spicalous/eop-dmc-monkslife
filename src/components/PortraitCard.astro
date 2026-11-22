@@ -2,12 +2,17 @@
 import { Image } from 'astro:assets'
 import type { Participant } from '../data/programs'
 import { portrait } from '../data/galleries'
+import { countries } from '../data/countries'
+import { getLocale, pick } from '../i18n/locales'
+import { ui } from '../i18n/ui'
 
 interface Props {
   person: Participant
 }
 
 const { person } = Astro.props
+const locale = getLocale(Astro)
+const t = pick(locale, ui.portrait)
 
 /* The portrait is capped at 8rem, and fills a third of the width on the smallest screens. */
 const WIDTHS = [128, 256, 384]
@@ -20,13 +25,13 @@ const SIZES = '(min-width: 576px) 8rem, 28vw'
     widths={WIDTHS}
     sizes={SIZES}
     format="webp"
-    alt={`Portrait of ${person.name}`}
+    alt={t.alt(person.name)}
     loading="lazy"
     decoding="async"
   />
   <figcaption>
     <strong>{person.name}</strong>
-    <span><span aria-hidden="true">{person.flag}</span> {person.location}</span>
+    <span><span aria-hidden="true">{person.flag}</span> {countries[person.country][locale]}</span>
   </figcaption>
 </figure>
 

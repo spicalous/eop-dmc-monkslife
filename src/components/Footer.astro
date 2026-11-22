@@ -1,23 +1,31 @@
+---
+import { SITE_NAME } from '../config/site'
+import { getLocale, pick } from '../i18n/locales'
+import { ui } from '../i18n/ui'
+
+const locale = getLocale(Astro)
+const t = pick(locale, ui.footer)
+---
+
 <footer class="footer">
   <div class="container">
     <div class="row">
-      <b>European Ordination Program</b>
+      <b>{SITE_NAME[locale]}</b>
     </div>
     <div class="row">
       <div class="col-12 col-sm-6 footer-description">
-        Address of the training program<br>
+        {t.addressHeading}<br>
         <address>
           Wat Phra Dhammakaya Belgium<br>
           Ronkenburgstraat 25, B-9340<br>
           Lede, Aalst<br>
-          Belgium<br>
+          {t.country}<br>
         </address>
-        For further information:<br>
+        {t.contact}<br>
         <a href="mailto:info@dhammakaya.nl">info@dhammakaya.nl</a><br>
       </div>
       <div class="col-12 col-sm-6 footer-description">
-        World peace through inner peace. A non-profit organisation, whose purpose is to teach meditation for world
-        peace.
+        {t.mission}
       </div>
     </div>
   </div>

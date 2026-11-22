@@ -1,3 +1,5 @@
+import type { Country } from './countries'
+
 export interface Temple {
   title: string
   /** HTML fragment rendered inside the temple card. */
@@ -5,14 +7,15 @@ export interface Temple {
 }
 
 export interface CountryTemples {
-  country: string
+  /** Named on the page in its own language, from countries.ts. */
+  country: Country
   flag: string
   temples: Temple[]
 }
 
 export const templesByCountry: CountryTemples[] = [
   {
-    country: 'Austria',
+    country: 'AT',
     flag: '🇦🇹',
     temples: [
       {
@@ -38,7 +41,7 @@ export const templesByCountry: CountryTemples[] = [
     ],
   },
   {
-    country: 'Belgium',
+    country: 'BE',
     flag: '🇧🇪',
     temples: [
       {
@@ -54,7 +57,7 @@ export const templesByCountry: CountryTemples[] = [
     ],
   },
   {
-    country: 'Denmark',
+    country: 'DK',
     flag: '🇩🇰',
     temples: [
       {
@@ -80,7 +83,7 @@ export const templesByCountry: CountryTemples[] = [
     ],
   },
   {
-    country: 'France',
+    country: 'FR',
     flag: '🇫🇷',
     temples: [
       {
@@ -106,7 +109,7 @@ export const templesByCountry: CountryTemples[] = [
     ],
   },
   {
-    country: 'Germany',
+    country: 'DE',
     flag: '🇩🇪',
     temples: [
       {
@@ -184,7 +187,7 @@ export const templesByCountry: CountryTemples[] = [
     ],
   },
   {
-    country: 'Iceland',
+    country: 'IS',
     flag: '🇮🇸',
     temples: [
       {
@@ -198,7 +201,7 @@ export const templesByCountry: CountryTemples[] = [
     ],
   },
   {
-    country: 'Italy',
+    country: 'IT',
     flag: '🇮🇹',
     temples: [
       {
@@ -224,7 +227,7 @@ export const templesByCountry: CountryTemples[] = [
     ],
   },
   {
-    country: 'Netherlands',
+    country: 'NL',
     flag: '🇳🇱',
     temples: [
       {
@@ -239,7 +242,7 @@ export const templesByCountry: CountryTemples[] = [
     ],
   },
   {
-    country: 'Norway',
+    country: 'NO',
     flag: '🇳🇴',
     temples: [
       {
@@ -266,7 +269,7 @@ export const templesByCountry: CountryTemples[] = [
     ],
   },
   {
-    country: 'Sweden',
+    country: 'SE',
     flag: '🇸🇪',
     temples: [
       {
@@ -303,7 +306,7 @@ export const templesByCountry: CountryTemples[] = [
     ],
   },
   {
-    country: 'Switzerland',
+    country: 'CH',
     flag: '🇨🇭',
     temples: [
       {
@@ -318,7 +321,7 @@ export const templesByCountry: CountryTemples[] = [
     ],
   },
   {
-    country: 'United Kingdom',
+    country: 'GB',
     flag: '🇬🇧',
     temples: [
       {

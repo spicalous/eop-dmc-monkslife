@@ -1,11 +1,15 @@
 ---
 import { DAY_MS, formatDate, formatRange, parseDate, type Ordination } from '../data/ordinations'
+import { getLocale, pick } from '../i18n/locales'
+import { ui } from '../i18n/ui'
 
 interface Props {
   ordinations: Ordination[]
 }
 
 const { ordinations } = Astro.props
+const locale = getLocale(Astro)
+const t = pick(locale, ui.ordination)
 
 /* The track runs from the first of the earliest month to the end of the latest one. */
 const first = new Date(Math.min(...ordinations.map((o) => parseDate(o.start).getTime())))
@@ -21,7 +25,7 @@ for (let month = seasonStart; month < seasonEnd;) {
   const date = new Date(month)
   const next = Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1)
   months.push({
-    label: formatDate(date.toISOString().slice(0, 10), { month: 'long' }),
+    label: formatDate(date.toISOString().slice(0, 10), { month: 'long' }, locale),
     left: percent(month - seasonStart),
     width: percent(next - month),
   })
@@ -43,8 +47,8 @@ for (let month = seasonStart; month < seasonEnd;) {
       <span class="iop-timeline-label">
         <span aria-hidden="true">{ordination.flag}</span>
         <span>
-          <strong>{ordination.name}</strong>
-          <small>{formatRange(ordination)}</small>
+          <strong>{ordination.name[locale]}</strong>
+          <small>{formatRange(ordination, locale)}</small>
         </span>
       </span>
       <span class="iop-timeline-track" aria-hidden="true">
@@ -61,7 +65,7 @@ for (let month = seasonStart; month < seasonEnd;) {
   ))}
   <p class="iop-timeline-legend">
     <span class="iop-timeline-ceremony" aria-hidden="true"></span>
-    Ordination day
+    {t.day}
   </p>
 </div>
 

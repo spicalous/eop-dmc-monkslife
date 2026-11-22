@@ -1,4 +1,7 @@
 ---
+import { getLocale, pick } from '../i18n/locales'
+import { ui } from '../i18n/ui'
+
 interface Props {
   /** YouTube video id on its own, with no URL or query string. */
   id: string
@@ -7,6 +10,7 @@ interface Props {
 }
 
 const { id, title } = Astro.props
+const t = pick(getLocale(Astro), ui.video)
 ---
 
 {/*
@@ -18,7 +22,7 @@ const { id, title } = Astro.props
     href={`https://www.youtube.com/watch?v=${id}`}
     target="_blank"
     rel="noopener noreferrer"
-    aria-label={`Play video: ${title}`}
+    aria-label={t.play(title)}
     data-video-id={id}
     data-title={title}
   >

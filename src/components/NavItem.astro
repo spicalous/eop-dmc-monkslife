@@ -1,4 +1,6 @@
 ---
+import { stripLocale } from '../i18n/routes'
+
 interface Props {
   href: string
   title: string
@@ -6,9 +8,11 @@ interface Props {
 
 const { href, title } = Astro.props
 
-/* Trailing slashes differ between dev and the built site, so compare without them. */
-const normalize = (path: string) => path.replace(/\/+$/, '') || '/'
-const active = normalize(Astro.url.pathname) === normalize(href)
+/*
+ * Trailing slashes differ between dev and the built site, and the link to / should light up on /de/
+ * as well, so both sides are compared with the slash evened out and the language folder taken off.
+ */
+const active = stripLocale(Astro.url.pathname) === stripLocale(href)
 ---
 
 <li class="nav-item">

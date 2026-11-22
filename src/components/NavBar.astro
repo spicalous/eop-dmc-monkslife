@@ -3,58 +3,85 @@ import { Image } from 'astro:assets'
 import NavItem from './NavItem.astro'
 import IconBoxArrowUpRight from './icons/IconBoxArrowUpRight.astro'
 import { FORM_LINK } from '../config/site'
+import { LOCALES, LOCALE_INFO, getLocale, pick } from '../i18n/locales'
+import { localizeHref, stripLocale, switchHref } from '../i18n/routes'
+import { ui } from '../i18n/ui'
 import logo from '../assets/images/logo-monks-life.png'
 
-/* Trailing slashes differ between dev and the built site, so compare without them. */
-const normalize = (path: string) => path.replace(/\/+$/, '') || '/'
-const path = normalize(Astro.url.pathname)
-const aboutActive = ['/about', '/about/teachers'].includes(path)
-const mediaActive = ['/media', '/media/podcast'].includes(path)
+const locale = getLocale(Astro)
+const t = pick(locale, ui.nav)
+/* Sends each link to its translation where there is one, and to the English page until then. */
+const href = (path: string) => localizeHref(locale, path)
+
+/* The page's path with no language folder, and a trailing slash whether or not the URL had one. */
+const path = stripLocale(Astro.url.pathname)
+const aboutActive = ['/about/', '/about/teachers/'].includes(path)
+const mediaActive = ['/media/', '/media/podcast/'].includes(path)
+
+/* Every language but this one. Each links to this page in that language, or to its home page. */
+const otherLocales = LOCALES.filter((other) => other !== locale)
 ---
 
 <nav class="navbar fixed-top navbar-expand-md site-nav">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/">
+    <a class="navbar-brand" href={href('/')}>
       {/* Height is left for Astro to derive: the source is 959x1004, so pinning it to 32 square squashes it. */}
-      <Image src={logo} width={32} densities={[1, 2]} format="webp" alt="Monk's Life logo" loading="eager" />
+      <Image src={logo} width={32} densities={[1, 2]} format="webp" alt={t.logoAlt} loading="eager" />
     </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav-menu" aria-controls="site-nav-menu" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav-menu" aria-controls="site-nav-menu" aria-expanded="false" aria-label={t.toggle}>
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="site-nav-menu">
       <ul class="navbar-nav ms-auto align-items-md-center">
-        <NavItem href="/" title="Being a Monk" />
+        <NavItem href={href('/')} title={t.home} />
 
         {/*
           * Below the expand breakpoint Bootstrap renders these menus inline
           * inside the collapsed panel, so one set of markup serves both.
           */}
         <li class="nav-item dropdown">
-          <a class={`nav-link dropdown-toggle${aboutActive ? ' active' : ''}`} data-bs-toggle="dropdown" href="/about/" aria-current={path === '/about' ? 'page' : undefined} role="button" aria-expanded="false">Program details</a>
+          <a class={`nav-link dropdown-toggle${aboutActive ? ' active' : ''}`} data-bs-toggle="dropdown" href={href('/about/')} aria-current={path === '/about/' ? 'page' : undefined} role="button" aria-expanded="false">{t.program}</a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/about/">About</a></li>
-            <li><a class="dropdown-item" href="/about/#program-details--latest-news">Latest news</a></li>
-            <li><a class="dropdown-item" href="/about/#program-details--what-is-the-european-ordination-program">What is the European Ordination Program?</a></li>
+            <li><a class="dropdown-item" href={href('/about/')}>{t.about}</a></li>
+            <li><a class="dropdown-item" href={href('/about/#program-details--latest-news')}>{t.news}</a></li>
+            <li><a class="dropdown-item" href={href('/about/#program-details--what-is-the-european-ordination-program')}>{t.whatIs}</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="/about/teachers/">Teachers</a></li>
+            <li><a class="dropdown-item" href={href('/about/teachers/')}>{t.teachers}</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="/about/#program-details--temples-in-europe">Temples in Europe</a></li>
+            <li><a class="dropdown-item" href={href('/about/#program-details--temples-in-europe')}>{t.temples}</a></li>
           </ul>
         </li>
 
         <li class="nav-item dropdown">
-          <a class={`nav-link dropdown-toggle${mediaActive ? ' active' : ''}`} data-bs-toggle="dropdown" href="/media/" aria-current={path === '/media' ? 'page' : undefined} role="button" aria-expanded="false">Media</a>
+          <a class={`nav-link dropdown-toggle${mediaActive ? ' active' : ''}`} data-bs-toggle="dropdown" href={href('/media/')} aria-current={path === '/media/' ? 'page' : undefined} role="button" aria-expanded="false">{t.media}</a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/media/">European ordination program</a></li>
-            <li><a class="dropdown-item" href="/media/podcast/">Podcast</a></li>
+            <li><a class="dropdown-item" href={href('/media/')}>{t.mediaProgram}</a></li>
+            <li><a class="dropdown-item" href={href('/media/podcast/')}>{t.podcast}</a></li>
           </ul>
         </li>
 
-        <NavItem href="/testimonials/" title="Testimonials" />
+        <NavItem href={href('/testimonials/')} title={t.testimonials} />
+
+        {/*
+          * Each language is named in itself, and marked as such so a screen reader says it right. The bar
+          * has no room for the full name beside the other links, so there it shows the code, which the
+          * name still begins with for anyone who navigates by speaking the label.
+          */}
+        {otherLocales.map((other) => {
+          const { lang, name } = LOCALE_INFO[other]
+          return (
+            <li class="nav-item">
+              <a class="nav-link" href={switchHref(other, path)} hreflang={lang} lang={lang} aria-label={name} title={name}>
+                <span class="d-md-none">{name}</span>
+                <span class="d-none d-md-inline">{lang.toUpperCase()}</span>
+              </a>
+            </li>
+          )
+        })}
 
         <li class="nav-item mt-2 mt-md-0">
           <a class="btn btn-primary nav-apply" href={FORM_LINK} target="_blank" rel="noopener noreferrer">
-            Apply
+            {t.apply}
             <IconBoxArrowUpRight width="13" height="13" />
           </a>
         </li>

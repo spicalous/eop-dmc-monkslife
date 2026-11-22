@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro'
 import ApplyFinale from '../../components/ApplyFinale.astro'
 import Hero from '../../components/Hero.astro'
 import StickyApply from '../../components/StickyApply.astro'
+import { getLocale, pick, type Localized } from '../../i18n/locales'
+import { localizeHref } from '../../i18n/routes'
 import hero from '../../assets/images/2026/18.jpeg'
 import heiko from '../../assets/images/testimonials/2026-07-5.jpeg'
 import jay from '../../assets/images/testimonials/2026-07-1.jpeg'
@@ -14,90 +16,154 @@ import allan from '../../assets/images/testimonials/2026-05-1.jpeg'
 import kris from '../../assets/images/testimonials/2026-05-2.jpg'
 import cas from '../../assets/images/testimonials/2026-04-1.jpeg'
 
-/* In the order the page has always listed them. Each quote is taken word for word from that person's own page. */
+/*
+ * The testimonials page in every language: src/pages/de/testimonials/index.astro renders this same page at
+ * /de/testimonials/. Each line of copy gives every language side by side.
+ */
+const locale = getLocale(Astro)
+
+const t = pick(locale, {
+  title: { en: 'Testimonials - European Ordination Program', de: 'Erfahrungsberichte - Europäisches Ordinationsprogramm' },
+  description: {
+    en: 'Participants from across Europe describe why they ordained, what the training asked of them, and what changed once they returned to lay life.',
+    de: 'Teilnehmer aus ganz Europa erzählen, warum sie sich ordinieren ließen, was die Ausbildung von ihnen verlangte und was sich nach der Rückkehr ins Laienleben verändert hat.',
+  },
+  heroAlt: {
+    en: 'Monks in saffron robes gathered for a group photo outside Wat Phra Dhammakaya Rheinland',
+    de: 'Mönche in safranfarbenen Roben beim Gruppenfoto vor dem Wat Phra Dhammakaya Rheinland',
+  },
+  heroEyebrow: { en: 'European Ordination Program', de: 'Europäisches Ordinationsprogramm' },
+  heroAction: { en: 'Program details', de: 'Programmdetails' },
+  headline: {
+    en: { before: 'In their ', accent: 'own words' },
+    de: { before: 'In ihren ', accent: 'eigenen Worten' },
+  },
+  heroLead: {
+    en: 'Participants from across Europe describe why they ordained, what the training asked of them, and what changed once they returned to lay life.',
+    de: 'Teilnehmer aus ganz Europa erzählen, warum sie sich ordinieren ließen, was die Ausbildung von ihnen verlangte und was sich nach der Rückkehr ins Laienleben verändert hat.',
+  },
+  /* Each language's own quotation marks. */
+  quoteMarks: { en: ['“', '”'], de: ['„', '“'] },
+  readStory: { en: 'Read the story', de: 'Geschichte lesen' },
+})
+
+/*
+ * In the order the page has always listed them. Each quote is taken word for word from that person's own page,
+ * in each language: change one and the other must follow.
+ */
 const testimonials = [
   {
     href: '/testimonials/testimonial/2026-07-5/',
     image: heiko,
-    alt: 'Portrait of Heiko Elswyk',
-    title: 'Heiko Elswyk',
-    detail: 'Returning participant',
-    quote: "It's much more than a normal retreat I would say, and that's why I'm here again.",
+    alt: { en: 'Portrait of Heiko Elswyk', de: 'Porträt von Heiko Elswyk' },
+    title: { en: 'Heiko Elswyk', de: 'Heiko Elswyk' },
+    detail: { en: 'Returning participant', de: 'Nimmt erneut teil' },
+    quote: {
+      en: "It's much more than a normal retreat I would say, and that's why I'm here again.",
+      de: 'Es ist viel mehr als ein normales Retreat, würde ich sagen, und deshalb bin ich wieder hier.',
+    },
   },
   {
     href: '/testimonials/testimonial/2026-07-1/',
     image: jay,
-    alt: 'Portrait of Jay Mutsuddi',
-    title: 'Jay Mutsuddi',
-    detail: 'United Kingdom',
-    quote: 'It almost felt like a bitesize university degree on Buddhism. My daily meditation practice has helped me to quiet the loud inner voice.',
+    alt: { en: 'Portrait of Jay Mutsuddi', de: 'Porträt von Jay Mutsuddi' },
+    title: { en: 'Jay Mutsuddi', de: 'Jay Mutsuddi' },
+    detail: { en: 'United Kingdom', de: 'Großbritannien' },
+    quote: {
+      en: 'It almost felt like a bitesize university degree on Buddhism. My daily meditation practice has helped me to quiet the loud inner voice.',
+      de: 'Es fühlte sich fast an wie ein kleines Universitätsstudium über den Buddhismus. Meine tägliche Meditationspraxis hat mir geholfen, die laute innere Stimme zur Ruhe zu bringen.',
+    },
   },
   {
     href: '/testimonials/testimonial/2026-05-1/',
     image: allan,
-    alt: 'Portrait of Allan Chemnitz',
-    title: 'My month as a Buddhist monk has made me mentally richer',
-    detail: 'Allan Chemnitz, Denmark',
-    summary: 'Allan Chemnitz talks about his path to being ordained as a monk in Thailand, about physical exertion and about gratitude for life.',
+    alt: { en: 'Portrait of Allan Chemnitz', de: 'Porträt von Allan Chemnitz' },
+    title: {
+      en: 'My month as a Buddhist monk has made me mentally richer',
+      de: 'Mein Monat als buddhistischer Mönch hat mich geistig reicher gemacht',
+    },
+    detail: { en: 'Allan Chemnitz, Denmark', de: 'Allan Chemnitz, Dänemark' },
+    summary: {
+      en: 'Allan Chemnitz talks about his path to being ordained as a monk in Thailand, about physical exertion and about gratitude for life.',
+      de: 'Allan Chemnitz erzählt von seinem Weg zur Ordination als Mönch in Thailand, von körperlicher Anstrengung und von Dankbarkeit für das Leben.',
+    },
   },
   {
     href: '/testimonials/testimonial/2026-05-2/',
     image: kris,
-    alt: 'Two rows of monks in saffron robes kneeling with palms together before a golden Buddha statue',
-    title: 'Next step? Maybe a month of training in Thailand',
-    detail: 'Kris, Lede, Belgium',
-    summary: 'Kris (52) from Lede has already been ordained as a Buddhist monk for the fifth time.',
+    alt: {
+      en: 'Two rows of monks in saffron robes kneeling with palms together before a golden Buddha statue',
+      de: 'Zwei Reihen von Mönchen in safranfarbenen Roben knien mit aneinandergelegten Handflächen vor einer goldenen Buddhastatue',
+    },
+    title: {
+      en: 'Next step? Maybe a month of training in Thailand',
+      de: 'Der nächste Schritt? Vielleicht ein Monat Ausbildung in Thailand',
+    },
+    detail: { en: 'Kris, Lede, Belgium', de: 'Kris, Lede, Belgien' },
+    summary: {
+      en: 'Kris (52) from Lede has already been ordained as a Buddhist monk for the fifth time.',
+      de: 'Kris (52) aus Lede wurde bereits zum fünften Mal als buddhistischer Mönch ordiniert.',
+    },
   },
   {
     href: '/testimonials/testimonial/2026-04-1/',
     image: cas,
-    alt: 'Portrait of Cas',
-    title: 'Why did I become a Buddhist monk?',
-    detail: 'Cas, the Netherlands',
-    summary: 'Trapped by negative thoughts in his early twenties, Cas left the Netherlands for a remote Thai jungle monastery and ordained as a monk for four months.',
+    alt: { en: 'Portrait of Cas', de: 'Porträt von Cas' },
+    title: { en: 'Why did I become a Buddhist monk?', de: 'Warum bin ich buddhistischer Mönch geworden?' },
+    detail: { en: 'Cas, the Netherlands', de: 'Cas, Niederlande' },
+    summary: {
+      en: 'Trapped by negative thoughts in his early twenties, Cas left the Netherlands for a remote Thai jungle monastery and ordained as a monk for four months.',
+      de: 'Anfang zwanzig gefangen in negativen Gedanken, verließ Cas die Niederlande für ein abgelegenes Dschungelkloster in Thailand und lebte vier Monate als Mönch.',
+    },
   },
   {
     href: '/testimonials/testimonial/2026-07-4/',
     image: enevald,
-    alt: 'Portrait of Enevald Horve',
-    title: 'Enevald Horve',
-    detail: 'Norway. Ordained at 60',
-    quote: 'I used to carry a lot of anger. The teachings and the daily life as a monk have helped me become a better person and more peaceful every day.',
+    alt: { en: 'Portrait of Enevald Horve', de: 'Porträt von Enevald Horve' },
+    title: { en: 'Enevald Horve', de: 'Enevald Horve' },
+    detail: { en: 'Norway. Ordained at 60', de: 'Norwegen. Mit 60 ordiniert' },
+    quote: {
+      en: 'I used to carry a lot of anger. The teachings and the daily life as a monk have helped me become a better person and more peaceful every day.',
+      de: 'Früher trug ich viel Wut in mir. Die Lehren und der Alltag als Mönch haben mir geholfen, ein besserer Mensch zu werden und mit jedem Tag friedvoller.',
+    },
   },
   {
     href: '/testimonials/testimonial/2026-07-3/',
     image: martin,
-    alt: 'Portrait of Martin Boonsanoh',
-    title: 'Martin Boonsanoh',
-    detail: 'Berlin, Germany. Ordained at 27',
-    quote: 'Since arriving here I meditate every day with the monks. Their teaching and the practice have helped me gain more control over myself, more inner peace, more happiness, and greater mindfulness.',
+    alt: { en: 'Portrait of Martin Boonsanoh', de: 'Porträt von Martin Boonsanoh' },
+    title: { en: 'Martin Boonsanoh', de: 'Martin Boonsanoh' },
+    detail: { en: 'Berlin, Germany. Ordained at 27', de: 'Berlin, Deutschland. Mit 27 ordiniert' },
+    quote: {
+      en: 'Since arriving here I meditate every day with the monks. Their teaching and the practice have helped me gain more control over myself, more inner peace, more happiness, and greater mindfulness.',
+      de: 'Seit ich hier bin, meditiere ich jeden Tag mit den Mönchen. Ihre Lehre und die Praxis haben mir zu mehr Selbstbeherrschung, mehr innerem Frieden, mehr Glück und größerer Achtsamkeit verholfen.',
+    },
   },
   {
     href: '/testimonials/testimonial/2026-07-2/',
     image: gino,
-    alt: 'Portrait of Gino Nérèo',
-    title: 'Gino Nérèo',
-    detail: 'The Netherlands',
-    quote: 'Through meditation, I have found greater peace. Feelings arise and then simply pass.',
+    alt: { en: 'Portrait of Gino Nérèo', de: 'Porträt von Gino Nérèo' },
+    title: { en: 'Gino Nérèo', de: 'Gino Nérèo' },
+    detail: { en: 'The Netherlands', de: 'Niederlande' },
+    quote: {
+      en: 'Through meditation, I have found greater peace. Feelings arise and then simply pass.',
+      de: 'Durch die Meditation habe ich mehr Frieden gefunden. Gefühle entstehen und vergehen dann einfach.',
+    },
   },
-]
+] satisfies ({ alt: Localized<string>; title: Localized<string>; detail: Localized<string> } & Record<string, unknown>)[]
 ---
 
-<Base title="Testimonials - European Ordination Program"
-  description="Participants from across Europe describe why they ordained, what the training asked of them, and what changed once they returned to lay life."
-  socialImage={hero}>
+<Base title={t.title} description={t.description} socialImage={hero}>
   <Hero
     image={hero}
-    alt="Monks in saffron robes gathered for a group photo outside Wat Phra Dhammakaya Rheinland"
-    eyebrow="European Ordination Program"
-    action={{ href: '/about/', label: 'Program details' }}
+    alt={t.heroAlt}
+    eyebrow={t.heroEyebrow}
+    action={{ href: localizeHref(locale, '/about/'), label: t.heroAction }}
     compact
     shaded
     bare
   >
-    <Fragment slot="headline">In their <span>own words</span></Fragment>
-    Participants from across Europe describe why they ordained, what the training asked of them, and what changed
-    once they returned to lay life.
+    <Fragment slot="headline">{t.headline.before}<span>{t.headline.accent}</span></Fragment>
+    {t.heroLead}
   </Hero>
 
   <section class="iop-section">
@@ -108,19 +174,19 @@ const testimonials = [
             <article class="iop-story">
               <Image
                 src={story.image}
-                alt={story.alt}
+                alt={story.alt[locale]}
                 class="iop-story-img"
                 widths={[320, 480, 640, 900]}
                 sizes="(min-width: 992px) 30vw, (min-width: 576px) 46vw, 94vw"
                 format="webp"
               />
               <div class="iop-story-body">
-                <h2><a class="stretched-link" href={story.href}>{story.title}</a></h2>
-                <p class="iop-story-detail">{story.detail}</p>
+                <h2><a class="stretched-link" href={localizeHref(locale, story.href)}>{story.title[locale]}</a></h2>
+                <p class="iop-story-detail">{story.detail[locale]}</p>
                 {story.quote
-                  ? <blockquote><p>“{story.quote}”</p></blockquote>
-                  : <p class="iop-story-summary">{story.summary}</p>}
-                <span class="iop-story-more" aria-hidden="true">Read the story</span>
+                  ? <blockquote><p>{t.quoteMarks[0]}{story.quote[locale]}{t.quoteMarks[1]}</p></blockquote>
+                  : <p class="iop-story-summary">{story.summary?.[locale]}</p>}
+                <span class="iop-story-more" aria-hidden="true">{t.readStory}</span>
               </div>
             </article>
           </div>

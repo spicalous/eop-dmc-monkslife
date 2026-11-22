@@ -10,130 +10,246 @@ import ApplyFinale from '../components/ApplyFinale.astro'
 import StickyApply from '../components/StickyApply.astro'
 import YouTubeFacade from '../components/YouTubeFacade.astro'
 import { ordinations } from '../data/ordinations'
+import { getLocale, pick, type Localized } from '../i18n/locales'
+import { leavesLocale, localizeHref } from '../i18n/routes'
+import { ui } from '../i18n/ui'
 import hero from '../assets/images/2025/1754780918399-min.jpg'
 import heiko from '../assets/images/testimonials/2026-07-5.jpeg'
 import jay from '../assets/images/testimonials/2026-07-1.jpeg'
 import allan from '../assets/images/testimonials/2026-05-1.jpeg'
 import kris from '../assets/images/testimonials/2026-05-2.jpg'
 
-/* The first four from the testimonials page, in its order. Each quote is word for word from that person's own page. */
+/*
+ * The home page in every language: src/pages/de/index.astro renders this same page at /de/, and the
+ * language comes from the URL. Each line of copy gives every language side by side, so a change to
+ * the English shows exactly which German needs to follow it.
+ */
+const locale = getLocale(Astro)
+const { untranslated } = pick(locale, ui.link)
+
+/* A link to the page in this language, or to the English page with a note saying so until it is translated. */
+const link = (path: string) => ({ href: localizeHref(locale, path), note: leavesLocale(locale, path) ? untranslated : '' })
+
+const t = pick(locale, {
+  title: { en: 'International Ordination Program', de: 'Internationales Ordinationsprogramm' },
+  description: {
+    en: 'Live as a Theravada Buddhist monk this summer at one of four temples in Belgium, Denmark, Germany or the UK. Dates, languages and how to apply.',
+    de: 'Leben Sie diesen Sommer als Theravada-Mönch in einem von vier Tempeln in Belgien, Dänemark, Deutschland oder Großbritannien. Termine, Sprachen und Bewerbung.',
+  },
+
+  heroAlt: {
+    en: 'Monks meditating alone among the beech trees of a sunlit forest',
+    de: 'Mönche meditieren allein zwischen den Buchen eines sonnigen Waldes',
+  },
+  heroEyebrow: { en: 'Summer 2027 · Four temples across Europe', de: 'Sommer 2027 · Vier Tempel in Europa' },
+  heroAction: { en: 'Find your dates', de: 'Termine finden' },
+  /* The accent is set in orange. German joins it to the next word, and the soft hyphen lets that long word break on a phone. */
+  headline: {
+    en: { before: 'International ', accent: 'Ordination', after: ' Program' },
+    de: { before: 'Internationales ', accent: 'Ordinations', after: '­programm' },
+  },
+  heroLead: {
+    en: 'Trade your phone for saffron robes. Spend two to three weeks living as a Theravada Buddhist monk, and come home with a calm that stays.',
+    de: 'Tauschen Sie Ihr Handy gegen die safranfarbene Robe. Leben Sie zwei bis drei Wochen als buddhistischer Mönch der Theravada-Tradition und nehmen Sie eine Ruhe mit nach Hause, die bleibt.',
+  },
+
+  stats: {
+    en: [
+      { term: '4 temples', detail: 'Belgium, Denmark, Germany and the UK' },
+      { term: '2 to 3 weeks', detail: 'Between June and August' },
+      { term: 'English & German', detail: 'Choose the language that suits you' },
+      { term: 'Men 18 to 70', detail: 'Every background welcome' },
+    ],
+    de: [
+      { term: '4 Tempel', detail: 'Belgien, Dänemark, Deutschland und Großbritannien' },
+      { term: '2 bis 3 Wochen', detail: 'Zwischen Juni und August' },
+      { term: 'Englisch & Deutsch', detail: 'Wählen Sie die Sprache, die zu Ihnen passt' },
+      { term: 'Männer von 18 bis 70', detail: 'Jede Herkunft ist willkommen' },
+    ],
+  },
+
+  datesKicker: { en: 'Summer 2027', de: 'Sommer 2027' },
+  datesTitle: { en: 'Choose your temple', de: 'Wählen Sie Ihren Tempel' },
+  datesIntro: {
+    en: 'Four ordinations, one summer. Pick the dates and language that fit your life. Each program builds to its ordination day, when you receive the saffron robes in front of family and friends.',
+    de: 'Vier Ordinationen, ein Sommer. Wählen Sie die Termine und die Sprache, die zu Ihrem Leben passen. Jedes Programm führt auf seinen Ordinationstag hin, an dem Sie vor Familie und Freunden die safranfarbene Robe empfangen.',
+  },
+
+  experienceKicker: { en: 'What you will experience', de: 'Was Sie erleben werden' },
+  experienceTitle: { en: 'More than a retreat', de: 'Mehr als ein Retreat' },
+  experienceIntro: {
+    en: 'For a few weeks you live exactly as a monk does, with the same robes, the same rules and the same daily rhythm that has been handed down for over 2,500 years.',
+    de: 'Einige Wochen lang leben Sie genau wie ein Mönch, mit denselben Roben, denselben Regeln und demselben Tagesablauf, die seit über 2.500 Jahren weitergegeben werden.',
+  },
+
+  voicesKicker: { en: 'In their own words', de: 'In ihren eigenen Worten' },
+  voicesTitle: { en: 'What changed for them', de: 'Was sich für sie verändert hat' },
+  /* Each language's own quotation marks. */
+  quoteMarks: { en: ['“', '”'], de: ['„', '“'] },
+  readStory: { en: 'Read the full story', de: 'Die ganze Geschichte lesen' },
+
+  videosKicker: { en: 'Get to know us', de: 'Lernen Sie uns kennen' },
+  videosTitle: { en: 'Hear it from the monks', de: 'Die Mönche erzählen' },
+  videosIntro: {
+    en: 'Why were we born? What is our purpose in life? What did the Buddha teach? In these videos our monks share why they chose to ordain, what the ceremony involves and how meditation brings inner peace.',
+    de: 'Warum wurden wir geboren? Was ist der Sinn unseres Lebens? Was hat der Buddha gelehrt? In diesen Videos erzählen unsere Mönche, warum sie sich für die Ordination entschieden haben, wie die Zeremonie abläuft und wie Meditation zu innerem Frieden führt. Die Videos sind auf Englisch.',
+  },
+  videosMore: { en: 'See photos and films from past programs', de: 'Fotos und Filme vergangener Programme ansehen' },
+
+  eligibilityKicker: { en: 'Is this for you?', de: 'Ist das etwas für Sie?' },
+  eligibilityTitle: { en: 'You do not need to be a Buddhist', de: 'Sie müssen kein Buddhist sein' },
+  eligibilityIntro: {
+    en: 'The training is built for people who were not raised in the tradition. Curiosity and an open mind are enough to begin.',
+    de: 'Die Ausbildung ist für Menschen gedacht, die nicht in dieser Tradition aufgewachsen sind. Neugier und Offenheit genügen, um anzufangen.',
+  },
+  eligibility: {
+    en: [
+      'You are a man aged between 18 and 70',
+      'You come from any country, culture or faith',
+      'You are in good health, with no drug addictions or criminal record',
+      'You have not already received full ordination as a monk',
+    ],
+    de: [
+      'Sie sind ein Mann zwischen 18 und 70 Jahren',
+      'Sie können aus jedem Land, jeder Kultur und jedem Glauben kommen',
+      'Sie sind gesund, nicht drogenabhängig und nicht vorbestraft',
+      'Sie haben die volle Ordination als Mönch noch nicht empfangen',
+    ],
+  },
+  requirements: { en: 'See the full requirements and what to bring', de: 'Alle Voraussetzungen und was Sie mitbringen sollten' },
+})
+
+/*
+ * The first four from the testimonials page, in its order. Each English quote is word for word from
+ * that person's own page, and the German is a translation of it.
+ */
 const voices = [
   {
     image: heiko,
     name: 'Heiko',
-    detail: 'Returning participant',
-    quote: "It's much more than a normal retreat I would say, and that's why I'm here again.",
+    detail: { en: 'Returning participant', de: 'Nimmt erneut teil' },
+    quote: {
+      en: "It's much more than a normal retreat I would say, and that's why I'm here again.",
+      de: 'Es ist viel mehr als ein normales Retreat, würde ich sagen, und deshalb bin ich wieder hier.',
+    },
     href: '/testimonials/testimonial/2026-07-5/',
   },
   {
     image: jay,
     name: 'Jay',
-    detail: 'United Kingdom',
-    quote: 'It almost felt like a bitesize university degree on Buddhism. My daily meditation practice has helped me to quiet the loud inner voice.',
+    detail: { en: 'United Kingdom', de: 'Großbritannien' },
+    quote: {
+      en: 'It almost felt like a bitesize university degree on Buddhism. My daily meditation practice has helped me to quiet the loud inner voice.',
+      de: 'Es fühlte sich fast an wie ein kleines Universitätsstudium über den Buddhismus. Meine tägliche Meditationspraxis hat mir geholfen, die laute innere Stimme zur Ruhe zu bringen.',
+    },
     href: '/testimonials/testimonial/2026-07-1/',
   },
   {
     image: allan,
     name: 'Allan',
-    detail: 'Denmark',
-    quote: 'I am returning home, not only with a few experiences richer, but as a richer person in a mental sense.',
+    detail: { en: 'Denmark', de: 'Dänemark' },
+    quote: {
+      en: 'I am returning home, not only with a few experiences richer, but as a richer person in a mental sense.',
+      de: 'Ich kehre nicht nur um einige Erfahrungen reicher nach Hause zurück, sondern auch als ein geistig reicherer Mensch.',
+    },
     href: '/testimonials/testimonial/2026-05-1/',
   },
   {
     image: kris,
     name: 'Kris',
-    detail: 'Lede, Belgium',
-    quote: 'Everyone should actually learn to meditate. Something that happens far too little in our busy Western lives, but which helps to find the positive in a stressful life.',
+    detail: { en: 'Lede, Belgium', de: 'Lede, Belgien' },
+    quote: {
+      en: 'Everyone should actually learn to meditate. Something that happens far too little in our busy Western lives, but which helps to find the positive in a stressful life.',
+      de: 'Eigentlich sollte jeder meditieren lernen. Etwas, das in unserem hektischen westlichen Leben viel zu selten geschieht, das aber hilft, in einem stressigen Leben das Positive zu finden.',
+    },
     href: '/testimonials/testimonial/2026-05-2/',
   },
-]
+] satisfies ({ detail: Localized<string>; quote: Localized<string> } & Record<string, unknown>)[]
 
-const eligibility = [
-  'You are a man aged between 18 and 70',
-  'You come from any country, culture or faith',
-  'You are in good health, with no drug addictions or criminal record',
-  'You have not already received full ordination as a monk',
-]
-
-/* The home page's videos, led by the one about the program itself. */
+/* The home page's videos, led by the one about the program itself. All of them are in English. */
 const videos = [
   {
     id: 'YnYkqjQ1iLE',
-    title: 'The ordination program',
-    summary: 'In a world that moves too fast, this is your invitation to pause: join people from around the world in Belgium to live simply, practice mindfulness, and discover the wisdom of the Theravada tradition for yourself.',
+    title: { en: 'The ordination program', de: 'Das Ordinationsprogramm' },
+    summary: {
+      en: 'In a world that moves too fast, this is your invitation to pause: join people from around the world in Belgium to live simply, practice mindfulness, and discover the wisdom of the Theravada tradition for yourself.',
+      de: 'In einer Welt, die sich zu schnell dreht, ist dies Ihre Einladung innezuhalten: Kommen Sie mit Menschen aus aller Welt nach Belgien, um einfach zu leben, Achtsamkeit zu üben und die Weisheit der Theravada-Tradition selbst zu entdecken.',
+    },
   },
   {
     id: 'p_iDIYavbwU',
-    title: 'The path of ordination',
-    summary: 'It begins with handing over everything you own, learning to chant in Pali, shaving your head before your family, and circling the chapel to become a monk.',
+    title: { en: 'The path of ordination', de: 'Der Weg zur Ordination' },
+    summary: {
+      en: 'It begins with handing over everything you own, learning to chant in Pali, shaving your head before your family, and circling the chapel to become a monk.',
+      de: 'Es beginnt damit, alles abzugeben, was Sie besitzen, auf Pali rezitieren zu lernen, sich vor Ihrer Familie den Kopf scheren zu lassen und die Ordinationshalle zu umrunden, um Mönch zu werden.',
+    },
   },
   {
     id: 'U5VxytexduI',
-    title: 'Why ordain as a monk?',
-    summary: 'Still young enough to start a career or a family, learn why choosing neither and why ordaining brings more freedom to help others, not less.',
+    title: { en: 'Why ordain as a monk?', de: 'Warum als Mönch ordinieren?' },
+    summary: {
+      en: 'Still young enough to start a career or a family, learn why choosing neither and why ordaining brings more freedom to help others, not less.',
+      de: 'Noch jung genug für eine Karriere oder eine Familie: Erfahren Sie, warum sich jemand für keins von beidem entscheidet und warum die Ordination mehr Freiheit schenkt, anderen zu helfen, nicht weniger.',
+    },
   },
   {
     id: 'iNUeMI4GzU8',
-    title: 'The steps in ordaining',
-    summary: 'Step inside a Thai temple for every stage of the ordination ceremony, the head shaving, the procession in white, the saffron robes offered by parents, and the chanted vote that welcomes a new monk into the community.',
+    title: { en: 'The steps in ordaining', de: 'Die Schritte der Ordination' },
+    summary: {
+      en: 'Step inside a Thai temple for every stage of the ordination ceremony, the head shaving, the procession in white, the saffron robes offered by parents, and the chanted vote that welcomes a new monk into the community.',
+      de: 'Erleben Sie in einem thailändischen Tempel jede Stufe der Ordinationszeremonie: das Scheren des Kopfes, die Prozession in Weiß, die von den Eltern überreichten safranfarbenen Roben und die rezitierte Abstimmung, mit der ein neuer Mönch in die Gemeinschaft aufgenommen wird.',
+    },
   },
   {
     id: '3kiXPFnRLxU',
-    title: 'What inspired you to enter the Buddhist monkhood?',
-    summary: 'From a student fascinated by a teaching that puts the mind first, to temple volunteer, to a life in robes. One monk shares the journey and why there has never been a moment of regret.',
+    title: { en: 'What inspired you to enter the Buddhist monkhood?', de: 'Was hat Sie inspiriert, buddhistischer Mönch zu werden?' },
+    summary: {
+      en: 'From a student fascinated by a teaching that puts the mind first, to temple volunteer, to a life in robes. One monk shares the journey and why there has never been a moment of regret.',
+      de: 'Vom Studenten, den eine Lehre faszinierte, die den Geist an die erste Stelle setzt, über den Tempelhelfer bis zum Leben in der Robe. Ein Mönch erzählt von seinem Weg und warum er es keinen Moment bereut hat.',
+    },
   },
   {
     id: 'G7s6eyVNwkw',
-    title: 'Stress and how meditation can relieve it',
-    summary: "Only a tenth of our thoughts live in the present moment; the rest spin through a past we can't change and a future that may never arrive. Meditation is how you step out of the tornado and into the calm at its center.",
+    title: { en: 'Stress and how meditation can relieve it', de: 'Stress und wie Meditation ihn lindern kann' },
+    summary: {
+      en: "Only a tenth of our thoughts live in the present moment; the rest spin through a past we can't change and a future that may never arrive. Meditation is how you step out of the tornado and into the calm at its center.",
+      de: 'Nur ein Zehntel unserer Gedanken ist im gegenwärtigen Moment; der Rest kreist um eine Vergangenheit, die wir nicht ändern können, und eine Zukunft, die vielleicht nie kommt. Meditation ist der Weg aus dem Wirbelsturm hinaus in die Ruhe in seiner Mitte.',
+    },
   },
-]
+] satisfies ({ title: Localized<string>; summary: Localized<string> } & Record<string, unknown>)[]
+
+const media = link('/media/')
+const requirements = link('/about/')
 ---
 
-<Base title="International Ordination Program"
-  description="Live as a Theravada Buddhist monk this summer at one of four temples in Belgium, Denmark, Germany or the UK. Dates, languages and how to apply."
-  socialImage={hero}>
+<Base title={t.title} description={t.description} socialImage={hero}>
   <Hero
     image={hero}
-    alt="Monks meditating alone among the beech trees of a sunlit forest"
+    alt={t.heroAlt}
     widths={[640, 960, 1280]}
-    eyebrow="Summer 2027 · Four temples across Europe"
-    action={{ href: '#dates', label: 'Find your dates' }}
+    eyebrow={t.heroEyebrow}
+    action={{ href: '#dates', label: t.heroAction }}
   >
-    <Fragment slot="headline">International <span>Ordination</span> Program</Fragment>
-    Trade your phone for saffron robes. Spend two to three weeks living as a Theravada Buddhist monk, and come home
-    with a calm that stays.
+    <Fragment slot="headline">{t.headline.before}<span>{t.headline.accent}</span>{t.headline.after}</Fragment>
+    {t.heroLead}
   </Hero>
 
   <div class="container">
     <dl class="iop-stats">
-      <div>
-        <dt>4 temples</dt>
-        <dd>Belgium, Denmark, Germany and the UK</dd>
-      </div>
-      <div>
-        <dt>2 to 3 weeks</dt>
-        <dd>Between June and August</dd>
-      </div>
-      <div>
-        <dt>English &amp; German</dt>
-        <dd>Choose the language that suits you</dd>
-      </div>
-      <div>
-        <dt>Men 18 to 70</dt>
-        <dd>Every background welcome</dd>
-      </div>
+      {t.stats.map((stat) => (
+        <div>
+          <dt>{stat.term}</dt>
+          <dd>{stat.detail}</dd>
+        </div>
+      ))}
     </dl>
   </div>
 
   <section class="iop-section" id="dates">
     <div class="container">
-      <p class="iop-kicker">Summer 2027</p>
-      <h2 class="iop-title">Choose your temple</h2>
-      <p class="iop-intro">
-        Four ordinations, one summer. Pick the dates and language that fit your life. Each program builds to its
-        ordination day, when you receive the saffron robes in front of family and friends.
-      </p>
+      <p class="iop-kicker">{t.datesKicker}</p>
+      <h2 class="iop-title">{t.datesTitle}</h2>
+      <p class="iop-intro">{t.datesIntro}</p>
       <OrdinationTimeline ordinations={ordinations} />
       <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
         {ordinations.map((ordination) => (
@@ -147,73 +263,70 @@ const videos = [
 
   <section class="iop-section iop-section-tinted">
     <div class="container">
-      <p class="iop-kicker">What you will experience</p>
-      <h2 class="iop-title">More than a retreat</h2>
-      <p class="iop-intro">
-        For a few weeks you live exactly as a monk does, with the same robes, the same rules and the same daily rhythm
-        that has been handed down for over 2,500 years.
-      </p>
+      <p class="iop-kicker">{t.experienceKicker}</p>
+      <h2 class="iop-title">{t.experienceTitle}</h2>
+      <p class="iop-intro">{t.experienceIntro}</p>
       <ExperienceGrid />
     </div>
   </section>
 
   <section class="iop-section">
     <div class="container">
-      <p class="iop-kicker">In their own words</p>
-      <h2 class="iop-title">What changed for them</h2>
+      <p class="iop-kicker">{t.voicesKicker}</p>
+      <h2 class="iop-title">{t.voicesTitle}</h2>
       <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 mt-2">
-        {voices.map((voice) => (
-          <div class="col">
-            <figure class="iop-voice">
-              <blockquote>
-                <p>“{voice.quote}”</p>
-              </blockquote>
-              <figcaption>
-                <Image
-                  src={voice.image}
-                  width={112}
-                  height={112}
-                  densities={[1, 2]}
-                  fit="cover"
-                  position="top"
-                  format="webp"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span>
-                  <strong>{voice.name}</strong>
-                  <small>{voice.detail}</small>
-                  <a href={voice.href}>Read the full story</a>
-                </span>
-              </figcaption>
-            </figure>
-          </div>
-        ))}
+        {voices.map((voice) => {
+          const story = link(voice.href)
+          return (
+            <div class="col">
+              <figure class="iop-voice">
+                <blockquote>
+                  <p>{t.quoteMarks[0]}{voice.quote[locale]}{t.quoteMarks[1]}</p>
+                </blockquote>
+                <figcaption>
+                  <Image
+                    src={voice.image}
+                    width={112}
+                    height={112}
+                    densities={[1, 2]}
+                    fit="cover"
+                    position="top"
+                    format="webp"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>
+                    <strong>{voice.name}</strong>
+                    <small>{voice.detail[locale]}</small>
+                    <a href={story.href}>{t.readStory}{story.note}</a>
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          )
+        })}
       </div>
     </div>
   </section>
 
   <section class="iop-section iop-section-dark">
     <div class="container">
-      <p class="iop-kicker">Get to know us</p>
-      <h2 class="iop-title">Hear it from the monks</h2>
-      <p class="iop-intro">
-        Why were we born? What is our purpose in life? What did the Buddha teach? In these videos our monks share why
-        they chose to ordain, what the ceremony involves and how meditation brings inner peace.
-      </p>
+      <p class="iop-kicker">{t.videosKicker}</p>
+      <h2 class="iop-title">{t.videosTitle}</h2>
+      <p class="iop-intro">{t.videosIntro}</p>
       <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 g-lg-5">
         {videos.map((video) => (
           <div class="col">
             <article class="iop-video">
-              <YouTubeFacade id={video.id} title={video.title} />
-              <h3>{video.title}</h3>
-              <p>{video.summary}</p>
+              <YouTubeFacade id={video.id} title={video.title[locale]} />
+              <h3>{video.title[locale]}</h3>
+              <p>{video.summary[locale]}</p>
             </article>
           </div>
         ))}
       </div>
-      <a class="iop-more" href="/media/">See photos and films from past programs</a>
+      <a class="iop-more" href={media.href}>{t.videosMore}{media.note}</a>
     </div>
   </section>
 
@@ -221,16 +334,13 @@ const videos = [
     <div class="container">
       <div class="row g-5 align-items-center">
         <div class="col-12 col-lg-5">
-          <p class="iop-kicker">Is this for you?</p>
-          <h2 class="iop-title">You do not need to be a Buddhist</h2>
-          <p class="iop-intro">
-            The training is built for people who were not raised in the tradition. Curiosity and an open mind are
-            enough to begin.
-          </p>
+          <p class="iop-kicker">{t.eligibilityKicker}</p>
+          <h2 class="iop-title">{t.eligibilityTitle}</h2>
+          <p class="iop-intro">{t.eligibilityIntro}</p>
         </div>
         <div class="col-12 col-lg-7">
-          <Checklist items={eligibility} />
-          <a href="/about/">See the full requirements and what to bring</a>
+          <Checklist items={t.eligibility} />
+          <a href={requirements.href}>{t.requirements}{requirements.note}</a>
         </div>
       </div>
     </div>

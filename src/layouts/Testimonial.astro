@@ -5,6 +5,9 @@ import Base from './Base.astro'
 import ApplyFinale from '../components/ApplyFinale.astro'
 import PageHeading from '../components/PageHeading.astro'
 import StickyApply from '../components/StickyApply.astro'
+import { DEFAULT_LOCALE, LOCALE_INFO, getLocale, pick } from '../i18n/locales'
+import { localizeHref, stripLocale } from '../i18n/routes'
+import { ui } from '../i18n/ui'
 
 interface Props {
   title: string
@@ -25,6 +28,11 @@ const { title, heading, description, portrait, portraitAlt, lead = description, 
 
 /* Article titles run to several words, so they are set smaller than a name. */
 const isLong = heading.length > 24
+
+const locale = getLocale(Astro)
+const t = pick(locale, ui.testimonial)
+/* A translated story says so, and links to the English it was translated from. */
+const original = locale === DEFAULT_LOCALE ? undefined : stripLocale(Astro.url.pathname)
 ---
 
 <Base title={title} description={description} socialImage={socialImage}>
@@ -33,7 +41,7 @@ const isLong = heading.length > 24
       <div class="container">
         <div class="row align-items-center gy-5 gx-lg-5">
           <div class="col-md-7">
-            <PageHeading eyebrow="Testimonial" size={isLong ? 'long' : 'page'}>
+            <PageHeading eyebrow={t.eyebrow} size={isLong ? 'long' : 'page'}>
               <Fragment slot="headline">{heading}</Fragment>
               {lead}
             </PageHeading>
@@ -59,7 +67,12 @@ const isLong = heading.length > 24
       <div class="container">
         <div class="iop-prose iop-article">
           <slot />
-          <p class="iop-article-more"><a href="/testimonials/">Read more testimonials</a></p>
+          {original && (
+            <p class="iop-article-translated">
+              {t.translated} <a href={original} hreflang={LOCALE_INFO[DEFAULT_LOCALE].lang}>{t.original}</a>
+            </p>
+          )}
+          <p class="iop-article-more"><a href={localizeHref(locale, '/testimonials/')}>{t.more}</a></p>
         </div>
       </div>
     </div>
@@ -170,6 +183,16 @@ const isLong = heading.length > 24
 
       &:hover {
         color: $orange-900;
+      }
+    }
+
+    .iop-article-translated {
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: var(--bs-secondary-color);
+
+      + .iop-article-more {
+        margin-top: 1rem;
       }
     }
 

@@ -1,9 +1,96 @@
 ---
 import Base from '../../layouts/Base.astro'
 import DataTable from '../../components/DataTable.astro'
+import { getLocale, pick } from '../../i18n/locales'
+
+/*
+ * The recitations in every language: src/pages/de/about/texts.astro renders this same page at
+ * /de/about/texts/. The Pali is the same for everyone, so only the headings, the directions between
+ * the verses and the notes are translated, side by side below.
+ */
+const locale = getLocale(Astro)
+
+const t = pick(locale, {
+  title: { en: 'Texts - European Ordination Program', de: 'Texte - Europäisches Ordinationsprogramm' },
+  description: {
+    en: 'The Pali recitations used in the ordination ceremony, in English and Thai, for participants to memorise.',
+    de: 'Die Pali-Rezitationen der Ordinationszeremonie, mit deutschen Anweisungen und auf Thai, zum Auswendiglernen.',
+  },
+  heading: { en: 'Ordination Recitations', de: 'Ordinationsrezitationen' },
+  tradition: { en: 'Ukasa tradition', de: 'Ukasa-Tradition' },
+  /* The romanised Pali, with directions in the page's language. */
+  romanised: { en: 'English', de: 'Deutsch' },
+  preceptor: { en: 'Preceptor', de: 'Ordinationslehrer' },
+  ordinand: { en: 'Ordinand', de: 'Ordinand' },
+
+  homage: { en: 'Paying Homage to the Ordination Ground and Chapel', de: 'Verehrung des Ordinationsbereichs und der Ordinationshalle' },
+  goingForth: { en: 'Requesting the Going-Forth (paphacha)', de: 'Bitte um das Hinausziehen in die Hauslosigkeit (paphacha)' },
+  objects: { en: 'Basic Objects of Meditation', de: 'Grundlegende Meditationsobjekte' },
+  refuge: { en: 'Taking Refuge and Ten Precepts', de: 'Zufluchtnahme und die Zehn Übungsregeln' },
+  dependence: { en: 'Requesting Dependence (nissaya)', de: 'Bitte um Anleitung durch einen Lehrer (nissaya)' },
+  scrutiny: { en: 'Scrutiny of the Bowl and Robes', de: 'Prüfung von Almosenschale und Roben' },
+  examination: { en: 'Examination Outside the Sangha', de: 'Befragung außerhalb des Sangha' },
+  ordination: { en: 'Requesting Ordination (upasampada)', de: 'Bitte um die volle Ordination (upasampada)' },
+  forgiveness: { en: 'Seeking Parent’s Forgiveness Before Ordination', de: 'Bitte um Vergebung der Eltern vor der Ordination' },
+
+  /* The notes keep their line breaks, so they are written as HTML. */
+  refugeIntro: {
+    en: 'After this request, the preceptor will give the Refuges and Precepts, starting with homage to the Triple Gem.<br><br>Repeat after the preceptor:',
+    de: 'Nach dieser Bitte gibt der Ordinationslehrer die Zufluchten und Übungsregeln, beginnend mit der Verehrung der Drei Juwelen.<br><br>Sprechen Sie dem Ordinationslehrer nach:',
+  },
+  refugeGiven: {
+    en: 'The preceptor will say: "Yamahang vatamitang vathehi"<br>The ordinand should respond: "Ama phante"<br><br>The preceptor will then give the Refuges and Precepts.<br><br>Repeat after the preceptor, verse by verse:',
+    de: 'Der Ordinationslehrer sagt: „Yamahang vatamitang vathehi“<br>Der Ordinand antwortet: „Ama phante“<br><br>Dann gibt der Ordinationslehrer die Zufluchten und Übungsregeln.<br><br>Sprechen Sie ihm Vers für Vers nach:',
+  },
+  novices: {
+    en: 'The preceptor will say: "Tisaranakhamanang nitthitang"<br>The ordinand should respond: "Ama phante"<br><br>Now, ordinands become novices. They need to keep Ten Precepts. So novices will recite the Ten Precepts after the preceptor, verse by verse, as follows:',
+    de: 'Der Ordinationslehrer sagt: „Tisaranakhamanang nitthitang“<br>Der Ordinand antwortet: „Ama phante“<br><br>Nun werden die Ordinanden zu Novizen und halten die Zehn Übungsregeln ein. Dazu sprechen sie die Zehn Übungsregeln Vers für Vers nach dem Ordinationslehrer:',
+  },
+  preceptsClose: {
+    en: 'Then the preceptor will say 3 times: "Imani thasa sikkhapathani samathiyami"',
+    de: 'Dann sagt der Ordinationslehrer dreimal: „Imani thasa sikkhapathani samathiyami“',
+  },
+  bowlAndStrap: {
+    en: 'The Preceptor will then put the strap and bowl over the head of the novice and request him to retire to a point outside the assembly.',
+    de: 'Der Ordinationslehrer legt dem Novizen dann Tragegurt und Almosenschale über den Kopf und bittet ihn, sich an einen Platz außerhalb der Versammlung zurückzuziehen.',
+  },
+
+  /* Spoken to the family in the page's language, one line to a breath. */
+  forgivenessVerse: {
+    en: [
+      'Ukasa, all of us assembled here,', 'on this day,', 'bowing in farewell,', 'to mother and father,', 'brothers and sisters,',
+      'and all amongst,', 'the Buddhist congregation here,', 'so that we may,', 'take ordination.', 'Throughout immeasurable lifetimes',
+      'that we have been born', 'and reborn', 'in this cycle of existence', 'if we have offended', 'against any of you',
+      'with or without your knowledge', 'intentionally', 'or without intention,', 'that we can recall', 'or that is without recall',
+      'throughout uncountable lifetimes', 'or in this present lifetime;', 'May all assembled here,', 'forgive us our trespasses,',
+      'that we may be pure', 'in ordination', 'and unblemished', 'in our holy life,', 'and in our pursuit', 'of Nibbana', 'in this lifetime.',
+    ],
+    de: [
+      'Ukasa, wir alle, die wir hier versammelt sind,', 'an diesem Tag,', 'verneigen uns zum Abschied', 'vor Mutter und Vater,',
+      'vor Brüdern und Schwestern', 'und vor allen', 'in der buddhistischen Gemeinde hier,', 'damit wir', 'die Ordination empfangen können.',
+      'In unermesslich vielen Leben,', 'in denen wir geboren', 'und wiedergeboren wurden', 'in diesem Kreislauf des Daseins,',
+      'falls wir einem von euch', 'Unrecht getan haben,', 'mit oder ohne euer Wissen,', 'absichtlich', 'oder unabsichtlich,',
+      'woran wir uns erinnern', 'oder woran wir uns nicht erinnern,', 'in unzähligen Leben', 'oder in diesem gegenwärtigen Leben:',
+      'Mögen alle hier Versammelten', 'uns unsere Verfehlungen vergeben,', 'damit wir rein sein mögen', 'in der Ordination',
+      'und makellos', 'in unserem heiligen Leben', 'und in unserem Streben', 'nach Nibbana', 'in diesem Leben.',
+    ],
+  },
+})
+
+/* The directions between the verses. */
+const cue = pick(locale, {
+  kneel: { en: 'kneel down', de: 'niederknien' },
+  bowThree: { en: 'bow three times', de: 'dreimal verbeugen' },
+  bow3: { en: 'bow 3 times', de: 'dreimal verbeugen' },
+  bowOnceStand: { en: 'bow once then stand', de: 'einmal verbeugen, dann aufstehen' },
+  bow3Stand: { en: 'bow 3 times then stand', de: 'dreimal verbeugen, dann aufstehen' },
+  kneelBow3: { en: 'kneel down and bow 3 times', de: 'niederknien und dreimal verbeugen' },
+  repeatVerse3: { en: 'repeat this verse 3 times', de: 'diesen Vers dreimal wiederholen' },
+  repeat3: { en: 'repeat 3 times', de: 'dreimal wiederholen' },
+})
 
 const tableOne = {
-  headers: ['Preceptor', 'Ordinand'],
+  headers: [t.preceptor, t.ordinand],
   rows: [
     ['Patirupang', 'Ukasa sampathitchami'],
     ['Opayikang', 'Sampathitchami'],
@@ -12,7 +99,7 @@ const tableOne = {
 }
 
 const tableTwo = {
-  headers: ['Preceptor', 'Ordinand'],
+  headers: [t.preceptor, t.ordinand],
   rows: [
     ['Ayante patto', 'Ama phante'],
     ['Ayang sankhati', 'Ama phante'],
@@ -22,14 +109,13 @@ const tableTwo = {
 }
 ---
 
-<Base title="Texts - European Ordination Program"
-  description="The Pali recitations used in the ordination ceremony, in English and Thai, for participants to memorise.">
+<Base title={t.title} description={t.description}>
   <div class="container">
-    <h1>Ordination Recitations</h1>
-    <span class="h2">Ukasa tradition</span>
-    <h1 id="ordination-chanting-en">English</h1>
+    <h1>{t.heading}</h1>
+    <span class="h2">{t.tradition}</span>
+    <h1 id="ordination-chanting-en">{t.romanised}</h1>
 
-    <h2>Paying Homage to the Ordination Ground and Chapel</h2>
+    <h2>{t.homage}</h2>
     <p>
       Ukasa vanthami phante,<br>
       Sapphang aparathang khamatha me phante,<br>
@@ -37,16 +123,16 @@ const tableTwo = {
       Samina katang punyang maihang thatapphang,<br>
       Sathu sathu anumothami.
     </p>
-    <p><i>----- kneel down -----</i></p>
+    <p><i>----- {cue.kneel} -----</i></p>
     <p>
       Sapphang aparathang khamatha me phante
     </p>
-    <p><i>----- bow three times -----</i></p>
+    <p><i>----- {cue.bowThree} -----</i></p>
     <p>
       Ukasa thavarattayena katang<br>
       Sapphang aparathang khamatha me phante
     </p>
-    <p><i>----- bow once then stand -----</i></p>
+    <p><i>----- {cue.bowOnceStand} -----</i></p>
     <p>
       Vanthami phante,<br>
       Sapphang aparathang khamatha me phante,<br>
@@ -54,9 +140,9 @@ const tableTwo = {
       Samina katang punyang maihang thatapphang,<br>
       Sathu sathu anumothami.
     </p>
-    <p><i>----- kneel down and bow 3 times -----</i></p>
+    <p><i>----- {cue.kneelBow3} -----</i></p>
 
-    <h2>Requesting the Going-Forth (paphacha)</h2>
+    <h2>{t.goingForth}</h2>
     <p>
       Ukasa vanthami phante,<br>
       Sapphang aparathang khamatha me phante,<br>
@@ -66,7 +152,7 @@ const tableTwo = {
       Ukasa ka-run-yang kattava,<br>
       Papphatchang thethame phante.
     </p>
-    <p><i>----- kneel down -----</i></p>
+    <p><i>----- {cue.kneel} -----</i></p>
     <p>
       Ahang phante, papphatchang yajami.<br>
       Thutiyampi ahang phante, papphatchang yajami.<br>
@@ -79,7 +165,7 @@ const tableTwo = {
       Pappha-chetha mang phante,<br>
       Anukampang upathaya.
     </p>
-    <p><i>----- repeat this verse 3 times -----</i></p>
+    <p><i>----- {cue.repeatVerse3} -----</i></p>
     <p>
       Sappatukkha nissaranah,<br>
       Nippana sacchi-karanat-tha-yah,<br>
@@ -87,16 +173,16 @@ const tableTwo = {
       Pappha-chetha mang phante,<br>
       Anukampang upathaya.
     </p>
-    <p><i>----- repeat this verse 3 times -----</i></p>
+    <p><i>----- {cue.repeatVerse3} -----</i></p>
 
-    <h2>Basic Objects of Meditation</h2>
+    <h2>{t.objects}</h2>
     <p>
       Kesa loma nakha thanta tajo<br>
       Tajo thanta nakha loma kesa
     </p>
-    <p><i>----- bow 3 times -----</i></p>
+    <p><i>----- {cue.bow3} -----</i></p>
 
-    <h2>Taking Refuge and Ten Precepts</h2>
+    <h2>{t.refuge}</h2>
     <p>
       Ukasa vanthami phante,<br>
       Sapphang aparathang khamatha me phante,<br>
@@ -106,29 +192,18 @@ const tableTwo = {
       Ukasa ka-run-yang kattava,<br>
       Tisaranena saha silani thetha me phante.
     </p>
-    <p><i>----- kneel down -----</i></p>
+    <p><i>----- {cue.kneel} -----</i></p>
     <p>
       Ahang phante, sarana silang yajami.<br>
       Thutiyampi ahang phante, sarana silang yajami.<br>
       Tatiyampi ahang phante, sarana silang yajami.<br>
     </p>
-    <div class="alert alert-info">
-      After this request, the preceptor will give the Refuges and Precepts, starting with homage to the Triple Gem.<br>
-      <br>
-      Repeat after the preceptor:
-    </div>
+    <div class="alert alert-info" set:html={t.refugeIntro} />
     <p>
       Namo tassa phakhavato arahato sammasamputthassa
     </p>
-    <p><i>----- repeat this verse 3 times -----</i></p>
-    <div class="alert alert-info">
-      The preceptor will say: "Yamahang vatamitang vathehi"<br>
-      The ordinand should respond: "Ama phante"<br>
-      <br>
-      The preceptor will then give the Refuges and Precepts.<br>
-      <br>
-      Repeat after the preceptor, verse by verse:
-    </div>
+    <p><i>----- {cue.repeatVerse3} -----</i></p>
+    <div class="alert alert-info" set:html={t.refugeGiven} />
     <ol>
       <li>
         Phutthang saranang khatchami,
@@ -146,13 +221,7 @@ const tableTwo = {
         Tatiyampi sangkhang saranang khatchami.
       </li>
     </ol>
-    <div class="alert alert-info">
-      The preceptor will say: "Tisaranakhamanang nitthitang"<br>
-      The ordinand should respond: "Ama phante"<br>
-      <br>
-      Now, ordinands become novices. They need to keep Ten Precepts. So novices will recite the Ten Precepts after the
-      preceptor, verse by verse, as follows:
-    </div>
+    <div class="alert alert-info" set:html={t.novices} />
     <ol>
       <li>Panatipata veramani sikkhapathang samathiyami</li>
       <li>Athinnathana veramani sikkhapathang samathiyami</li>
@@ -165,10 +234,8 @@ const tableTwo = {
       <li>Utjasayana mahasayana veramani sikkhapathang samathiyami</li>
       <li>Chatarupa rachata patikkhahana veramani sikkhapathang samathiyami</li>
     </ol>
-    <div class="alert alert-info">
-      Then the preceptor will say 3 times: "Imani thasa sikkhapathani samathiyami"
-    </div>
-    <p><i>----- bow 3 times then stand -----</i></p>
+    <div class="alert alert-info" set:html={t.preceptsClose} />
+    <p><i>----- {cue.bow3Stand} -----</i></p>
     <p>
       Vanthami phante,<br>
       Sapphang aparathang khamatha me phante,<br>
@@ -176,9 +243,9 @@ const tableTwo = {
       Samina katang punyang maihang thatapphang,<br>
       Sathu sathu anumothami.
     </p>
-    <p><i>----- kneel down and bow 3 times -----</i></p>
+    <p><i>----- {cue.kneelBow3} -----</i></p>
 
-    <h2>Requesting Dependence (nissaya)</h2>
+    <h2>{t.dependence}</h2>
     <p>
       Ukasa vanthami phante,<br>
       Sapphang aparathang khamatha me phante,<br>
@@ -190,7 +257,7 @@ const tableTwo = {
       Ukasa ka-run-yang kattava,<br>
       Nissayang thetha me phante.
     </p>
-    <p><i>----- kneel down -----</i></p>
+    <p><i>----- {cue.kneel} -----</i></p>
     <p>
       Ahang phante, nissayang yajami.<br>
       Thutiyampi ahang phante, nissayang yajami.<br>
@@ -199,14 +266,14 @@ const tableTwo = {
     <p>
       Upatchayo me phante hohi
     </p>
-    <p><i>----- repeat 3 times -----</i></p>
+    <p><i>----- {cue.repeat3} -----</i></p>
     <DataTable table={tableOne} />
     <p>
       Atchatakkhethani thero, maihang pharo,
       ahampi therassa pharo.
     </p>
-    <p><i>----- repeat 3 times -----</i></p>
-    <p><i>----- bow 3 times then stand -----</i></p>
+    <p><i>----- {cue.repeat3} -----</i></p>
+    <p><i>----- {cue.bow3Stand} -----</i></p>
     <p>
       Vanthami phante,<br>
       Sapphang aparathang khamatha me phante,<br>
@@ -214,16 +281,13 @@ const tableTwo = {
       Samina katang punyang maihang thatapphang,<br>
       Sathu sathu anumothami.
     </p>
-    <p><i>----- kneel down and bow 3 times -----</i></p>
+    <p><i>----- {cue.kneelBow3} -----</i></p>
 
-    <h2>Scrutiny of the Bowl and Robes</h2>
+    <h2>{t.scrutiny}</h2>
     <DataTable table={tableTwo} />
-    <div class="alert alert-info">
-      The Preceptor will then put the strap and bowl over the head of the novice and request him to retire to a point
-      outside the assembly.
-    </div>
+    <div class="alert alert-info" set:html={t.bowlAndStrap} />
 
-    <h2>Examination Outside the Sangha</h2>
+    <h2>{t.examination}</h2>
     <p>
       Kutthang? Natthi phante
       Khando? Natthi phante
@@ -246,7 +310,7 @@ const tableTwo = {
       nama.
     </p>
 
-    <h2>Requesting Ordination (upasampada)</h2>
+    <h2>{t.ordination}</h2>
     <p>
       Sangkham phante,
       Upasampathang yajami,
@@ -261,42 +325,11 @@ const tableTwo = {
       Ulumpatu mang phante sangkho,
       Anukampang upathaya.
     </p>
-    <p><i>----- bow 3 times -----</i></p>
+    <p><i>----- {cue.bow3} -----</i></p>
 
-    <h2>Seeking Parent’s Forgiveness Before Ordination</h2>
+    <h2>{t.forgiveness}</h2>
     <p>
-      Ukasa,
-      all of us assembled here,<br>
-      on this day,<br>
-      bowing in farewell,<br>
-      to mother and father,<br>
-      brothers and sisters,<br>
-      and all amongst,<br>
-      the Buddhist congregation here,<br>
-      so that we may,<br>
-      take ordination.<br>
-      Throughout immeasurable lifetimes<br>
-      that we have been born<br>
-      and reborn<br>
-      in this cycle of existence<br>
-      if we have offended<br>
-      against any of you<br>
-      with or without your knowledge<br>
-      intentionally<br>
-      or without intention,<br>
-      that we can recall<br>
-      or that is without recall<br>
-      throughout uncountable lifetimes<br>
-      or in this present lifetime;<br>
-      May all assembled here,<br>
-      forgive us our trespasses,<br>
-      that we may be pure<br>
-      in ordination<br>
-      and unblemished<br>
-      in our holy life,<br>
-      and in our pursuit<br>
-      of Nibbana<br>
-      in this lifetime.
+      {t.forgivenessVerse.map((line, index) => <>{index > 0 && <br />}{line}</>)}
     </p>
   </div>
   <div class="container">

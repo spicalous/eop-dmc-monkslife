@@ -4,33 +4,61 @@ import robes from '../assets/images/2026/03.jpeg'
 import meditation from '../assets/images/2026/08.jpeg'
 import almsRound from '../assets/images/2026/09.jpeg'
 import dhamma from '../assets/images/2026/14.jpeg'
+import { getLocale, type Localized } from '../i18n/locales'
 
+/* Each entry gives its words in every language, side by side, so a change to one shows where the other needs it too. */
 const experiences = [
   {
     image: robes,
-    alt: 'A senior monk placing saffron robes over the shoulder of a candidate dressed in white',
-    title: 'Receive the robes',
-    text: 'Shave your head, dress in white and be given the saffron robes in a ceremony your family can be part of.',
+    alt: {
+      en: 'A senior monk placing saffron robes over the shoulder of a candidate dressed in white',
+      de: 'Ein älterer Mönch legt einem weiß gekleideten Kandidaten die safranfarbene Robe über die Schulter',
+    },
+    title: { en: 'Receive the robes', de: 'Die Robe empfangen' },
+    text: {
+      en: 'Shave your head, dress in white and be given the saffron robes in a ceremony your family can be part of.',
+      de: 'Lassen Sie sich den Kopf scheren, kleiden Sie sich in Weiß und empfangen Sie die safranfarbene Robe in einer Zeremonie, an der Ihre Familie teilnehmen kann.',
+    },
   },
   {
     image: meditation,
-    alt: 'Newly ordained monks meditating on the grass beneath a large tree',
-    title: 'Learn to meditate',
-    text: 'Sit every day alongside experienced monks and take home a practice that keeps working long after the robes come off.',
+    alt: {
+      en: 'Newly ordained monks meditating on the grass beneath a large tree',
+      de: 'Neu ordinierte Mönche meditieren auf dem Rasen unter einem großen Baum',
+    },
+    title: { en: 'Learn to meditate', de: 'Meditieren lernen' },
+    text: {
+      en: 'Sit every day alongside experienced monks and take home a practice that keeps working long after the robes come off.',
+      de: 'Meditieren Sie jeden Tag mit erfahrenen Mönchen und nehmen Sie eine Praxis mit nach Hause, die noch lange wirkt, nachdem Sie die Robe abgelegt haben.',
+    },
   },
   {
     image: almsRound,
-    alt: 'A line of monks holding alms bowls in the early morning sun',
-    title: 'Walk the alms round',
-    text: 'Set out in the early morning with your alms bowl, eat in mindful silence and discover how little you really need.',
+    alt: {
+      en: 'A line of monks holding alms bowls in the early morning sun',
+      de: 'Eine Reihe von Mönchen mit Almosenschalen in der frühen Morgensonne',
+    },
+    title: { en: 'Walk the alms round', de: 'Den Almosengang gehen' },
+    text: {
+      en: 'Set out in the early morning with your alms bowl, eat in mindful silence and discover how little you really need.',
+      de: 'Brechen Sie frühmorgens mit Ihrer Almosenschale auf, essen Sie in achtsamer Stille und entdecken Sie, wie wenig Sie wirklich brauchen.',
+    },
   },
   {
     image: dhamma,
-    alt: 'Newly ordained monks seated in rows in the meditation hall, palms together',
-    title: 'Study the Dhamma',
-    text: 'Learn what the Buddha taught from monks who make it clear, practical and relevant to modern life.',
+    alt: {
+      en: 'Newly ordained monks seated in rows in the meditation hall, palms together',
+      de: 'Neu ordinierte Mönche sitzen in Reihen in der Meditationshalle, die Handflächen aneinandergelegt',
+    },
+    title: { en: 'Study the Dhamma', de: 'Den Dhamma studieren' },
+    text: {
+      en: 'Learn what the Buddha taught from monks who make it clear, practical and relevant to modern life.',
+      de: 'Lernen Sie, was der Buddha lehrte, von Mönchen, die es klar, praktisch und mit Bezug zum heutigen Leben vermitteln.',
+    },
   },
-]
+] satisfies ({ alt: Localized<string>; title: Localized<string>; text: Localized<string> } & Record<string, unknown>)[]
+
+const locale = getLocale(Astro)
 ---
 
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
@@ -42,12 +70,12 @@ const experiences = [
           widths={[400, 640]}
           sizes="(min-width: 992px) 23vw, (min-width: 576px) 46vw, 92vw"
           format="webp"
-          alt={experience.alt}
+          alt={experience.alt[locale]}
           loading="lazy"
           decoding="async"
         />
-        <h3>{experience.title}</h3>
-        <p>{experience.text}</p>
+        <h3>{experience.title[locale]}</h3>
+        <p>{experience.text[locale]}</p>
       </div>
     </div>
   ))}

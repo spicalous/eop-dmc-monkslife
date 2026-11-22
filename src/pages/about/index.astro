@@ -8,11 +8,19 @@ import OrdinationCard from '../../components/OrdinationCard.astro'
 import OrdinationTimeline from '../../components/OrdinationTimeline.astro'
 import ApplyFinale from '../../components/ApplyFinale.astro'
 import StickyApply from '../../components/StickyApply.astro'
+import { countries } from '../../data/countries'
 import { ordinations } from '../../data/ordinations'
 import { templesByCountry } from '../../data/temples'
+import { LOCALE_INFO, getLocale, pick, type Localized } from '../../i18n/locales'
 import hero from '../../assets/images/2026/10.jpeg'
 
-/* The nav's Program details menu links to the first, second and last of these ids. */
+/*
+ * The program details page in every language: src/pages/de/about/index.astro renders this same page at
+ * /de/about/. Each line of copy gives every language side by side.
+ */
+const locale = getLocale(Astro)
+
+/* The nav's Program details menu links to the first, second and last of these ids. They are the same in every language. */
 const sections = {
   dates: 'program-details--latest-news',
   program: 'program-details--what-is-the-european-ordination-program',
@@ -22,83 +30,257 @@ const sections = {
   temples: 'program-details--temples-in-europe',
 }
 
-const jumps = [
-  { href: `#${sections.dates}`, label: 'Dates', detail: 'Four temples, summer 2027' },
-  { href: `#${sections.program}`, label: 'The program', detail: 'Where it began and what you do' },
-  { href: `#${sections.eligibility}`, label: 'Who can join', detail: 'The requirements to apply' },
-  { href: `#${sections.packing}`, label: 'What to bring', detail: 'And what to leave at home' },
-  { href: `#${sections.faq}`, label: 'Good to know', detail: 'Chanting, visas and monks' },
-  { href: `#${sections.temples}`, label: 'Temples', detail: 'Find one near you' },
-]
+const t = pick(locale, {
+  title: { en: 'Program details - European Ordination Program', de: 'Programmdetails - Europäisches Ordinationsprogramm' },
+  description: {
+    en: 'Everything you need to apply: dates, itinerary, entry requirements, what to bring, and the Dhammakaya temples across Europe.',
+    de: 'Alles für Ihre Bewerbung: Termine, Ablauf, Voraussetzungen, Packliste und die Dhammakaya-Tempel in ganz Europa.',
+  },
+
+  heroAlt: {
+    en: 'A long line of monks in saffron robes walking the alms round along a tree-lined road at sunrise',
+    de: 'Eine lange Reihe von Mönchen in safranfarbenen Roben auf dem Almosengang entlang einer Allee bei Sonnenaufgang',
+  },
+  /* Kept short in German, so the pill stays on one line on a phone. */
+  heroEyebrow: { en: 'Summer 2027 · European Ordination Program', de: 'Sommer 2027 · Ordination in Europa' },
+  heroAction: { en: 'Find your dates', de: 'Termine finden' },
+  headline: {
+    en: { before: 'Program ', accent: 'details' },
+    de: { before: 'Das ', accent: 'Programm' },
+  },
+  heroLead: {
+    en: 'While many are searching for peace outside, we believe that world peace MUST begin from each and everyone of us. That is why we promote the use of meditation in order to help individuals cultivate peace from within.',
+    de: 'Während viele den Frieden im Außen suchen, sind wir überzeugt, dass der Weltfrieden bei jedem Einzelnen von uns beginnen MUSS. Deshalb fördern wir die Meditation, damit jeder Mensch den Frieden in sich selbst entfalten kann.',
+  },
+
+  jumpLabel: { en: 'On this page', de: 'Auf dieser Seite' },
+  jumps: {
+    en: [
+      { label: 'Dates', detail: 'Four temples, summer 2027' },
+      { label: 'The program', detail: 'Where it began and what you do' },
+      { label: 'Who can join', detail: 'The requirements to apply' },
+      { label: 'What to bring', detail: 'And what to leave at home' },
+      { label: 'Good to know', detail: 'Chanting, visas and monks' },
+      { label: 'Temples', detail: 'Find one near you' },
+    ],
+    de: [
+      { label: 'Termine', detail: 'Vier Tempel, Sommer 2027' },
+      { label: 'Das Programm', detail: 'Wie es begann und was Sie erwartet' },
+      { label: 'Wer teilnehmen kann', detail: 'Die Voraussetzungen' },
+      { label: 'Was Sie mitbringen', detail: 'Und was zu Hause bleibt' },
+      { label: 'Gut zu wissen', detail: 'Rezitation, Visum und Mönche' },
+      { label: 'Tempel', detail: 'Einen in Ihrer Nähe finden' },
+    ],
+  },
+
+  datesKicker: { en: 'Latest news and announcements', de: 'Aktuelles und Ankündigungen' },
+  datesTitle: { en: 'Summer 2027 at four temples', de: 'Sommer 2027 in vier Tempeln' },
+  datesIntro: {
+    en: 'In summer 2027 the program runs at four temples across Europe, in English, German or both. Pick the dates and language that fit your life. Each program builds to its ordination day, when you receive the saffron robes in front of family and friends.',
+    de: 'Im Sommer 2027 findet das Programm in vier Tempeln in Europa statt, auf Englisch, auf Deutsch oder in beiden Sprachen. Wählen Sie die Termine und die Sprache, die zu Ihrem Leben passen. Jedes Programm führt auf seinen Ordinationstag hin, an dem Sie vor Familie und Freunden die safranfarbene Robe empfangen.',
+  },
+  itineraryTitle: { en: 'Itinerary at Wat Phra Dhammakaya Belgium', de: 'Ablauf im Wat Phra Dhammakaya Belgium' },
+  itineraryIntro: {
+    en: 'From registration to ordination day, and the weeks of training either side of it.',
+    de: 'Von der Anmeldung bis zum Ordinationstag, mit den Wochen der Ausbildung davor und danach.',
+  },
+
+  programKicker: { en: 'About the program', de: 'Über das Programm' },
+  /* The soft hyphen lets the long German word break in the narrow column beside the text. */
+  programTitle: { en: 'What is the European Ordination Program?', de: 'Was ist das Europäische Ordinations\u00ADprogramm?' },
+  programIntro: {
+    en: "Open to men of all ethnicities and backgrounds, the European Ordination Program provides the opportunity to learn about Buddhism and a monk's way of life. Taking part in the experience will aid in the cultivation of one's inner peace.",
+    de: 'Das Europäische Ordinationsprogramm steht Männern jeder Herkunft offen und bietet die Gelegenheit, den Buddhismus und das Leben eines Mönchs kennenzulernen. Die Teilnahme hilft dabei, den eigenen inneren Frieden zu entfalten.',
+  },
+  programText: {
+    en: [
+      'The European Ordination Program has been established by the vision of Luang Por Dhammajayo, the Abbot of Wat Phra Dhammakaya, to introduce Buddhism to the people in Europe, and others around the world. The program was organized for the first time in 2013 at Wat Phra Dhammakaya Belgium. Many participants in Europe from different countries such as England, Belgium, France, Germany, Sweden, Denmark, The Netherlands, Italy, Malta, Austria, and Switzerland joined the program. When it concluded, all were very satisfied with the program, and many had the intention to join the same program again the following year.',
+      'The European committee, consisting of 29 branches of Wat Phra Dhammakaya decided to organise the program every year. Subsequently, more and more participants in Europe have joined and participated in the European Ordination Program.',
+      'The European Ordination Program provides the opportunity for all qualified persons in Europe who have interest in studying the Dhamma of the Buddha, to use the knowledge they learn and practice from the program to benefit their lives with more happiness and prosperity.',
+      "In the program, all participants have the opportunity to learn about the Theravada Buddhist monk's life, to train themselves with the Buddhist disciplines and Buddhist cultures, to practice meditation, to study a variety of Buddhist Dhamma topics, and to understand more about the Theravada Buddhist monk's life. The course of study in the program has been continuously well-developed from the beginning up until the present, by becoming more efficient in training those who are not raised as Buddhists, enabling them to learn and apply the teachings in this short period of time after the program is concluded.",
+      'The Dhammakaya Foundation is a non-profit organisation, based on personal development, aiming to promote activities for the restoration of morality in individuals, families, societies, and the world.',
+      'We therefore would like to invite all qualified persons for The Theravada-Monk Ordination to join the European Ordination Program again this year.',
+    ],
+    de: [
+      'Das Europäische Ordinationsprogramm geht auf die Vision von Luang Por Dhammajayo zurück, dem Abt des Wat Phra Dhammakaya, den Menschen in Europa und in aller Welt den Buddhismus näherzubringen. Es fand erstmals 2013 im Wat Phra Dhammakaya Belgium statt. Viele Teilnehmer aus verschiedenen europäischen Ländern wie England, Belgien, Frankreich, Deutschland, Schweden, Dänemark, den Niederlanden, Italien, Malta, Österreich und der Schweiz nahmen daran teil. Am Ende waren alle sehr zufrieden, und viele wollten im folgenden Jahr wieder dabei sein.',
+      'Das europäische Komitee, dem 29 Zweigstellen des Wat Phra Dhammakaya angehören, beschloss daraufhin, das Programm jedes Jahr durchzuführen. Seitdem haben immer mehr Menschen in Europa am Europäischen Ordinationsprogramm teilgenommen.',
+      'Das Europäische Ordinationsprogramm gibt allen geeigneten Interessierten in Europa, die den Dhamma des Buddha studieren möchten, die Möglichkeit, das im Programm Gelernte und Geübte zu nutzen, um ihr Leben glücklicher und erfüllter zu gestalten.',
+      'Im Programm lernen alle Teilnehmer das Leben eines Theravada-Mönchs kennen. Sie üben sich in buddhistischer Disziplin und Kultur, praktizieren Meditation und studieren vielfältige Themen des buddhistischen Dhamma. Der Lehrplan wurde seit Beginn stetig weiterentwickelt und eignet sich immer besser für Menschen, die nicht buddhistisch aufgewachsen sind, sodass sie die Lehren in dieser kurzen Zeit erlernen und nach dem Programm anwenden können.',
+      'Die Dhammakaya-Stiftung ist eine gemeinnützige Organisation, die auf persönlicher Entwicklung beruht und Aktivitäten fördert, die die Moral im Einzelnen, in Familien, in der Gesellschaft und in der Welt wiederherstellen.',
+      'Deshalb laden wir alle, die die Voraussetzungen für die Ordination als Theravada-Mönch erfüllen, herzlich ein, auch in diesem Jahr am Europäischen Ordinationsprogramm teilzunehmen.',
+    ],
+  },
+
+  experienceKicker: { en: 'What you will experience', de: 'Was Sie erleben werden' },
+  experienceTitle: { en: 'More than a retreat', de: 'Mehr als ein Retreat' },
+  experienceIntro: {
+    en: 'For a few weeks you live exactly as a monk does, with the same robes, the same rules and the same daily rhythm that has been handed down for over 2,500 years.',
+    de: 'Einige Wochen lang leben Sie genau wie ein Mönch, mit denselben Roben, denselben Regeln und demselben Tagesablauf, die seit über 2.500 Jahren weitergegeben werden.',
+  },
+
+  eligibilityKicker: { en: 'Registration', de: 'Anmeldung' },
+  eligibilityTitle: { en: 'Who can join', de: 'Wer teilnehmen kann' },
+  eligibilityIntro: {
+    en: 'You do not need to be a Buddhist. The training is built for people who were not raised in the tradition, and men from any country, culture or faith are welcome. Curiosity and an open mind are enough to begin.',
+    de: 'Sie müssen kein Buddhist sein. Die Ausbildung ist für Menschen gedacht, die nicht in dieser Tradition aufgewachsen sind, und Männer aus jedem Land, jeder Kultur und jedem Glauben sind willkommen. Neugier und Offenheit genügen, um anzufangen.',
+  },
+  qualificationsLabel: {
+    en: 'Qualifications for those who would like to join the program are:',
+    de: 'Für die Teilnahme am Programm gelten folgende Voraussetzungen:',
+  },
+  qualifications: {
+    en: [
+      'Male between 18-70 years old',
+      'A person with acceptable good behaviour as observed and can be attested to by their peers',
+      'A person who lives a simple life, has good health, has no contagious diseases, mental illnesses, or physical impairments',
+      'A person who has no drug addictions or criminal records',
+      'A written consent from a parent, guardian, spouse, or closest living relative is required for those who wish to join The European Ordination Program',
+      'Applicants requiring a guarantee letter for Europe must be vouched for by Dhammakaya Temple or one of its international branch temples i.e. by a monk or temple employee',
+    ],
+    de: [
+      'Männlich, zwischen 18 und 70 Jahre alt',
+      'Gutes Verhalten, das Menschen aus Ihrem Umfeld beobachtet haben und bestätigen können',
+      'Ein einfacher Lebensstil, gute Gesundheit und keine ansteckenden Krankheiten, psychischen Erkrankungen oder körperlichen Beeinträchtigungen',
+      'Keine Drogenabhängigkeit und keine Vorstrafen',
+      'Für die Teilnahme am Europäischen Ordinationsprogramm ist die schriftliche Einwilligung eines Elternteils, Vormunds, Ehepartners oder nächsten lebenden Angehörigen erforderlich',
+      'Wer für Europa ein Garantieschreiben benötigt, muss vom Dhammakaya-Tempel oder einem seiner internationalen Zweigtempel empfohlen werden, also von einem Mönch oder Mitarbeiter des Tempels',
+    ],
+  },
+
+  packingKicker: { en: 'Packing', de: 'Packliste' },
+  packingTitle: { en: 'What to bring', de: 'Was Sie mitbringen' },
+  packingIntro: { en: 'Monastic life is simple, so the list is short.', de: 'Das Klosterleben ist einfach, deshalb ist die Liste kurz.' },
+  requiredTitle: { en: 'Bring with you', de: 'Bitte mitbringen' },
+  required: {
+    en: [
+      '2 sets of white shirts and trousers',
+      '1 standard white shirt used by The EU Dhammakaya branches ceremonies',
+      'Sweaters',
+      '1 towel',
+      'Personal necessities such as soap, shampoo, toothpaste, and a toothbrush',
+      '1 pair of sandals',
+      'Any required medicine',
+    ],
+    de: [
+      '2 Garnituren weiße Hemden und Hosen',
+      '1 weißes Standardhemd, wie es bei den Zeremonien der europäischen Dhammakaya-Zweigstellen getragen wird',
+      'Pullover',
+      '1 Handtuch',
+      'Persönliche Hygieneartikel wie Seife, Shampoo, Zahnpasta und eine Zahnbürste',
+      '1 Paar Sandalen',
+      'Alle Medikamente, die Sie benötigen',
+    ],
+  },
+  notAllowedTitle: { en: 'Not allowed during the training', de: 'Während der Ausbildung nicht erlaubt' },
+  notAllowed: {
+    en: [
+      'Dangerous sharp items that could be considered as weapons',
+      'Cigarettes',
+      'Valuable items',
+      'Mobile phones',
+      'Illegal drugs',
+      'Food',
+      "Music players, CD's, or radios",
+    ],
+    de: [
+      'Gefährliche scharfe Gegenstände, die als Waffen gelten könnten',
+      'Zigaretten',
+      'Wertsachen',
+      'Handys',
+      'Illegale Drogen',
+      'Lebensmittel',
+      'Musikplayer, CDs oder Radios',
+    ],
+  },
+
+  faqKicker: { en: 'Before you apply', de: 'Vor Ihrer Bewerbung' },
+  faqTitle: { en: 'Good to know', de: 'Gut zu wissen' },
+  arrivalTitle: { en: 'Things to do before your arrival', de: 'Vor Ihrer Ankunft' },
+  arrivalText: {
+    en: 'You will need to memorise chanting text for the ordination ceremony.',
+    de: 'Sie müssen den Rezitationstext für die Ordinationszeremonie auswendig lernen. Die Texte sind auf Pali, die Anweisungen dazu auf Englisch.',
+  },
+  arrivalButton: { en: 'Download chanting texts', de: 'Rezitationstexte herunterladen' },
+  visaTitle: { en: 'Do you require a letter of guarantee for a visa?', de: 'Benötigen Sie ein Garantieschreiben für ein Visum?' },
+  /* The middle part links to the temple list further down the page. */
+  visaText: {
+    en: {
+      before: "If you require a letter from us to submit as part of your visa request, we ask you to find someone in our network of Dhammakaya temples who can vouch for you. This is our policy, because we want to prevent our program from being used as an excuse to stay in Europe illegally. If you don't know anyone in our network, you can ",
+      link: 'find a Dhammakaya branch temple near you',
+      after: ' and an interview can be arranged.',
+    },
+    de: {
+      before: 'Wenn Sie für Ihren Visumantrag ein Schreiben von uns benötigen, bitten wir Sie, jemanden in unserem Netzwerk von Dhammakaya-Tempeln zu finden, der für Sie bürgen kann. So verhindern wir, dass unser Programm als Vorwand für einen illegalen Aufenthalt in Europa genutzt wird. Wenn Sie niemanden in unserem Netzwerk kennen, können Sie ',
+      link: 'einen Dhammakaya-Zweigtempel in Ihrer Nähe finden',
+      after: ', mit dem ein Gespräch vereinbart werden kann.',
+    },
+  },
+  monkTitle: { en: 'Are you already a monk?', de: 'Sind Sie bereits Mönch?' },
+  monkText: {
+    en: 'If you want to join the program, but you have already received the full ordination (upasampadā), and are currently still a monk, we cannot accept you in the program. We only accept lay people at the current moment.',
+    de: 'Wenn Sie am Programm teilnehmen möchten, aber die volle Ordination (upasampadā) bereits empfangen haben und derzeit noch Mönch sind, können wir Sie leider nicht aufnehmen. Wir nehmen derzeit nur Laien auf.',
+  },
+
+  templesKicker: { en: 'Our network', de: 'Unser Netzwerk' },
+  templesTitle: { en: 'Temples in Europe', de: 'Tempel in Europa' },
+  templesIntro: {
+    en: 'Visit a Dhammakaya temple near you to meet the monks before you apply, or to arrange an interview for a letter of guarantee.',
+    de: 'Besuchen Sie einen Dhammakaya-Tempel in Ihrer Nähe, um die Mönche vor Ihrer Bewerbung kennenzulernen oder ein Gespräch für ein Garantieschreiben zu vereinbaren.',
+  },
+
+  finaleTitle: { en: 'How do I join?', de: 'Wie kann ich teilnehmen?' },
+  finaleText: {
+    en: 'Fill out the form to apply for the ordination program. Note that this program is open to male participants only. We look forward to your participation.',
+    de: 'Füllen Sie das Formular aus, um sich für das Ordinationsprogramm zu bewerben. Bitte beachten Sie, dass das Programm nur Männern offensteht und das Formular auf Englisch ist. Wir freuen uns auf Ihre Teilnahme.',
+  },
+})
+
+const jumpIds = [sections.dates, sections.program, sections.eligibility, sections.packing, sections.faq, sections.temples]
+const jumps = t.jumps.map((jump, index) => ({ ...jump, href: `#${jumpIds[index]}` }))
 
 const itinerary = [
-  { date: '12 June', activity: 'Registration' },
-  { date: '12 to 18 June', activity: 'First week of training' },
-  { date: '15 June', activity: 'Ceremony of shaving the hair for the first time' },
-  { date: '19 June', activity: 'Ordination day', ceremony: true },
-  { date: '20 to 30 June', activity: 'Training continues' },
+  { date: { en: '12 June', de: '12. Juni' }, activity: { en: 'Registration', de: 'Anmeldung' } },
+  { date: { en: '12 to 18 June', de: '12. bis 18. Juni' }, activity: { en: 'First week of training', de: 'Erste Ausbildungswoche' } },
   {
-    date: '1 July onwards',
-    activity: 'Stay on as a monk at the Dhammakaya temple in your home country or in Belgium, dependent on assessment (optional)',
+    date: { en: '15 June', de: '15. Juni' },
+    activity: { en: 'Ceremony of shaving the hair for the first time', de: 'Zeremonie der ersten Haarschur' },
   },
-]
+  { date: { en: '19 June', de: '19. Juni' }, activity: { en: 'Ordination day', de: 'Ordinationstag' }, ceremony: true },
+  { date: { en: '20 to 30 June', de: '20. bis 30. Juni' }, activity: { en: 'Training continues', de: 'Die Ausbildung geht weiter' } },
+  {
+    date: { en: '1 July onwards', de: 'Ab 1. Juli' },
+    activity: {
+      en: 'Stay on as a monk at the Dhammakaya temple in your home country or in Belgium, dependent on assessment (optional)',
+      de: 'Je nach Beurteilung als Mönch im Dhammakaya-Tempel in Ihrem Heimatland oder in Belgien bleiben (optional)',
+    },
+  },
+] satisfies ({ date: Localized<string>; activity: Localized<string> } & Record<string, unknown>)[]
 
-const qualifications = [
-  'Male between 18-70 years old',
-  'A person with acceptable good behaviour as observed and can be attested to by their peers',
-  'A person who lives a simple life, has good health, has no contagious diseases, mental illnesses, or physical impairments',
-  'A person who has no drug addictions or criminal records',
-  'A written consent from a parent, guardian, spouse, or closest living relative is required for those who wish to join The European Ordination Program',
-  'Applicants requiring a guarantee letter for Europe must be vouched for by Dhammakaya Temple or one of its international branch temples i.e. by a monk or temple employee',
-]
-
-const required = [
-  '2 sets of white shirts and trousers',
-  '1 standard white shirt used by The EU Dhammakaya branches ceremonies',
-  'Sweaters',
-  '1 towel',
-  'Personal necessities such as soap, shampoo, toothpaste, and a toothbrush',
-  '1 pair of sandals',
-  'Any required medicine',
-]
-
-const notAllowed = [
-  'Dangerous sharp items that could be considered as weapons',
-  'Cigarettes',
-  'Valuable items',
-  'Mobile phones',
-  'Illegal drugs',
-  'Food',
-  "Music players, CD's, or radios",
-]
+/* Listed in alphabetical order of the country's name in the page's language. */
+const temples = templesByCountry
+  .map((entry) => ({ ...entry, name: countries[entry.country][locale] }))
+  .sort((a, b) => a.name.localeCompare(b.name, LOCALE_INFO[locale].intl))
 ---
 
-<Base title="Program details - European Ordination Program"
-  description="Everything you need to apply: dates, itinerary, entry requirements, what to bring, and the Dhammakaya temples across Europe."
-  socialImage={hero}>
+<Base title={t.title} description={t.description} socialImage={hero}>
   <Hero
     image={hero}
-    alt="A long line of monks in saffron robes walking the alms round along a tree-lined road at sunrise"
-    eyebrow="Summer 2027 · European Ordination Program"
-    action={{ href: `#${sections.dates}`, label: 'Find your dates' }}
+    alt={t.heroAlt}
+    eyebrow={t.heroEyebrow}
+    action={{ href: `#${sections.dates}`, label: t.heroAction }}
     compact
   >
-    <Fragment slot="headline">Program <span>details</span></Fragment>
-    While many are searching for peace outside, we believe that world peace MUST begin from each and everyone of us.
-    That is why we promote the use of meditation in order to help individuals cultivate peace from within.
+    <Fragment slot="headline">{t.headline.before}<span>{t.headline.accent}</span></Fragment>
+    {t.heroLead}
   </Hero>
 
-  <JumpNav label="On this page" links={jumps} />
+  <JumpNav label={t.jumpLabel} links={jumps} />
 
   <section class="iop-section" id={sections.dates}>
     <div class="container">
-      <p class="iop-kicker">Latest news and announcements</p>
-      <h2 class="iop-title">Summer 2027 at four temples</h2>
-      <p class="iop-intro">
-        In summer 2027 the program runs at four temples across Europe, in English, German or both. Pick the dates and
-        language that fit your life. Each program builds to its ordination day, when you receive the saffron robes in
-        front of family and friends.
-      </p>
+      <p class="iop-kicker">{t.datesKicker}</p>
+      <h2 class="iop-title">{t.datesTitle}</h2>
+      <p class="iop-intro">{t.datesIntro}</p>
       <OrdinationTimeline ordinations={ordinations} />
       <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
         {ordinations.map((ordination) => (
@@ -110,17 +292,15 @@ const notAllowed = [
 
       <div class="row g-4 g-lg-5 mt-5">
         <div class="col-12 col-lg-5">
-          <h3 class="iop-subtitle">Itinerary at Wat Phra Dhammakaya Belgium</h3>
-          <p class="iop-intro mb-0">
-            From registration to ordination day, and the weeks of training either side of it.
-          </p>
+          <h3 class="iop-subtitle">{t.itineraryTitle}</h3>
+          <p class="iop-intro mb-0">{t.itineraryIntro}</p>
         </div>
         <div class="col-12 col-lg-7">
           <ol class="iop-itinerary">
             {itinerary.map((step) => (
-              <li class={step.ceremony ? 'is-ceremony' : undefined}>
-                <span class="iop-itinerary-date">{step.date}</span>
-                <span class="iop-itinerary-activity">{step.activity}</span>
+              <li class={'ceremony' in step ? 'is-ceremony' : undefined}>
+                <span class="iop-itinerary-date">{step.date[locale]}</span>
+                <span class="iop-itinerary-activity">{step.activity[locale]}</span>
               </li>
             ))}
           </ol>
@@ -133,49 +313,12 @@ const notAllowed = [
     <div class="container">
       <div class="row g-4 g-lg-5">
         <div class="col-12 col-lg-5">
-          <p class="iop-kicker">About the program</p>
-          <h2 class="iop-title">What is the European Ordination Program?</h2>
-          <p class="iop-intro mb-0">
-            Open to men of all ethnicities and backgrounds, the European Ordination Program provides the opportunity to
-            learn about Buddhism and a monk's way of life. Taking part in the experience will aid in the cultivation of
-            one's inner peace.
-          </p>
+          <p class="iop-kicker">{t.programKicker}</p>
+          <h2 class="iop-title">{t.programTitle}</h2>
+          <p class="iop-intro mb-0">{t.programIntro}</p>
         </div>
         <div class="col-12 col-lg-7 iop-prose">
-          <p>
-            The European Ordination Program has been established by the vision of Luang Por Dhammajayo, the Abbot of Wat
-            Phra Dhammakaya, to introduce Buddhism to the people in Europe, and others around the world. The
-            program was organized for the first time in 2013 at Wat Phra Dhammakaya Belgium. Many participants in Europe
-            from different countries such as England, Belgium, France, Germany, Sweden, Denmark, The Netherlands, Italy,
-            Malta, Austria, and Switzerland joined the program. When it concluded, all were very satisfied with the
-            program, and many had the intention to join the same program again the following year.
-          </p>
-          <p>
-            The European committee, consisting of 29 branches of Wat Phra Dhammakaya decided to organise the program every
-            year. Subsequently, more and more participants in Europe have joined and participated in the European
-            Ordination Program.
-          </p>
-          <p>
-            The European Ordination Program provides the opportunity for all qualified persons in Europe who have interest
-            in studying the Dhamma of the Buddha, to use the knowledge they learn and practice from the program to benefit
-            their lives with more happiness and prosperity.
-          </p>
-          <p>
-            In the program, all participants have the opportunity to learn about the Theravada Buddhist monk's life, to
-            train themselves with the Buddhist disciplines and Buddhist cultures, to practice meditation, to study a
-            variety of Buddhist Dhamma topics, and to understand more about the Theravada Buddhist monk's life. The course
-            of study in the program has been continuously well-developed from the beginning up until the present, by
-            becoming more efficient in training those who are not raised as Buddhists, enabling them to learn and apply
-            the teachings in this short period of time after the program is concluded.
-          </p>
-          <p>
-            The Dhammakaya Foundation is a non-profit organisation, based on personal development, aiming to promote
-            activities for the restoration of morality in individuals, families, societies, and the world.
-          </p>
-          <p>
-            We therefore would like to invite all qualified persons for The Theravada-Monk Ordination to join the European
-            Ordination Program again this year.
-          </p>
+          {t.programText.map((paragraph) => <p>{paragraph}</p>)}
         </div>
       </div>
     </div>
@@ -183,12 +326,9 @@ const notAllowed = [
 
   <section class="iop-section">
     <div class="container">
-      <p class="iop-kicker">What you will experience</p>
-      <h2 class="iop-title">More than a retreat</h2>
-      <p class="iop-intro">
-        For a few weeks you live exactly as a monk does, with the same robes, the same rules and the same daily rhythm
-        that has been handed down for over 2,500 years.
-      </p>
+      <p class="iop-kicker">{t.experienceKicker}</p>
+      <h2 class="iop-title">{t.experienceTitle}</h2>
+      <p class="iop-intro">{t.experienceIntro}</p>
       <ExperienceGrid />
     </div>
   </section>
@@ -197,16 +337,13 @@ const notAllowed = [
     <div class="container">
       <div class="row g-4 g-lg-5">
         <div class="col-12 col-lg-5">
-          <p class="iop-kicker">Registration</p>
-          <h2 class="iop-title">Who can join</h2>
-          <p class="iop-intro mb-0">
-            You do not need to be a Buddhist. The training is built for people who were not raised in the tradition, and
-            men from any country, culture or faith are welcome. Curiosity and an open mind are enough to begin.
-          </p>
+          <p class="iop-kicker">{t.eligibilityKicker}</p>
+          <h2 class="iop-title">{t.eligibilityTitle}</h2>
+          <p class="iop-intro mb-0">{t.eligibilityIntro}</p>
         </div>
         <div class="col-12 col-lg-7">
-          <p class="iop-list-label">Qualifications for those who would like to join the program are:</p>
-          <Checklist items={qualifications} class="mb-0" />
+          <p class="iop-list-label">{t.qualificationsLabel}</p>
+          <Checklist items={t.qualifications} class="mb-0" />
         </div>
       </div>
     </div>
@@ -214,19 +351,17 @@ const notAllowed = [
 
   <section class="iop-section" id={sections.packing}>
     <div class="container">
-      <p class="iop-kicker">Packing</p>
-      <h2 class="iop-title">What to bring</h2>
-      <p class="iop-intro">
-        Monastic life is simple, so the list is short.
-      </p>
+      <p class="iop-kicker">{t.packingKicker}</p>
+      <h2 class="iop-title">{t.packingTitle}</h2>
+      <p class="iop-intro">{t.packingIntro}</p>
       <div class="row g-4 g-lg-5">
         <div class="col-12 col-md-6">
-          <h3 class="iop-subtitle">Bring with you</h3>
-          <Checklist items={required} soft class="mb-0" />
+          <h3 class="iop-subtitle">{t.requiredTitle}</h3>
+          <Checklist items={t.required} soft class="mb-0" />
         </div>
         <div class="col-12 col-md-6">
-          <h3 class="iop-subtitle">Not allowed during the training</h3>
-          <Checklist items={notAllowed} soft cross class="mb-0" />
+          <h3 class="iop-subtitle">{t.notAllowedTitle}</h3>
+          <Checklist items={t.notAllowed} soft cross class="mb-0" />
         </div>
       </div>
     </div>
@@ -234,14 +369,14 @@ const notAllowed = [
 
   <section class="iop-section iop-section-tinted" id={sections.faq}>
     <div class="container">
-      <p class="iop-kicker">Before you apply</p>
-      <h2 class="iop-title">Good to know</h2>
+      <p class="iop-kicker">{t.faqKicker}</p>
+      <h2 class="iop-title">{t.faqTitle}</h2>
       <div class="row row-cols-1 row-cols-lg-3 g-4 mt-2">
         <div class="col">
           <article class="iop-note">
-            <h3>Things to do before your arrival</h3>
-            <p>You will need to memorise chanting text for the ordination ceremony.</p>
-            <a class="btn btn-primary" href="/assets/docs/ordination-chanting.pdf">Download chanting texts</a>
+            <h3>{t.arrivalTitle}</h3>
+            <p>{t.arrivalText}</p>
+            <a class="btn btn-primary" href="/assets/docs/ordination-chanting.pdf">{t.arrivalButton}</a>
             <!-- TODO finish chanting section
               <a href="/about/texts/#ordination-chanting-en">Online in English</a>
               <a href="/about/texts/#ordination-chanting-th">Online in Thai</a>
@@ -250,24 +385,14 @@ const notAllowed = [
         </div>
         <div class="col">
           <article class="iop-note">
-            <h3>Do you require a letter of guarantee for a visa?</h3>
-            <p>
-              If you require a letter from us to submit as part of your visa request, we ask you to find someone in our
-              network of Dhammakaya temples who can vouch for you. This is our policy, because we want to prevent our
-              program from being used as an excuse to stay in Europe illegally. If you don't know anyone in our network,
-              you can <a href={`#${sections.temples}`}>find a Dhammakaya branch temple near you</a> and an interview can
-              be arranged.
-            </p>
+            <h3>{t.visaTitle}</h3>
+            <p>{t.visaText.before}<a href={`#${sections.temples}`}>{t.visaText.link}</a>{t.visaText.after}</p>
           </article>
         </div>
         <div class="col">
           <article class="iop-note">
-            <h3>Are you already a monk?</h3>
-            <p>
-              If you want to join the program, but you have already received the full ordination (upasampadā), and are
-              currently still a monk, we cannot accept you in the program. We only accept lay people at the current
-              moment.
-            </p>
+            <h3>{t.monkTitle}</h3>
+            <p>{t.monkText}</p>
           </article>
         </div>
       </div>
@@ -276,16 +401,13 @@ const notAllowed = [
 
   <section class="iop-section" id={sections.temples}>
     <div class="container">
-      <p class="iop-kicker">Our network</p>
-      <h2 class="iop-title">Temples in Europe</h2>
-      <p class="iop-intro">
-        Visit a Dhammakaya temple near you to meet the monks before you apply, or to arrange an interview for a letter of
-        guarantee.
-      </p>
+      <p class="iop-kicker">{t.templesKicker}</p>
+      <h2 class="iop-title">{t.templesTitle}</h2>
+      <p class="iop-intro">{t.templesIntro}</p>
       <div class="iop-temples">
-        {templesByCountry.map(({ country, flag, temples }) => (
+        {temples.map(({ name, flag, temples }) => (
           <div class="iop-temple-country">
-            <h3><span aria-hidden="true">{flag}</span> {country}</h3>
+            <h3><span aria-hidden="true">{flag}</span> {name}</h3>
             {temples.map((temple) => (
               <div class="iop-temple">
                 <h4>{temple.title}</h4>
@@ -298,10 +420,7 @@ const notAllowed = [
     </div>
   </section>
 
-  <ApplyFinale
-    title="How do I join?"
-    text="Fill out the form to apply for the ordination program. Note that this program is open to male participants only. We look forward to your participation."
-  />
+  <ApplyFinale title={t.finaleTitle} text={t.finaleText} />
 
   <StickyApply />
 </Base>

@@ -1,6 +1,9 @@
 ---
 import IconBoxArrowUpRight from './icons/IconBoxArrowUpRight.astro'
 import { FORM_LINK } from '../config/site'
+import { getLocale, pick } from '../i18n/locales'
+import { localizeHref } from '../i18n/routes'
+import { ui } from '../i18n/ui'
 
 interface Props {
   title?: string
@@ -9,11 +12,10 @@ interface Props {
   showDates?: boolean
 }
 
-const {
-  title = 'Your path to inner peace starts here',
-  text = 'Pick your temple and send in your application today.',
-  showDates = false,
-} = Astro.props
+const locale = getLocale(Astro)
+const t = pick(locale, ui.apply)
+
+const { title = t.finaleTitle, text = t.finaleText, showDates = false } = Astro.props
 ---
 
 <section class="iop-finale">
@@ -22,10 +24,10 @@ const {
     <p>{text}</p>
     <div class="iop-finale-actions">
       <a class="btn btn-light btn-lg" href={FORM_LINK} target="_blank" rel="noopener noreferrer">
-        Apply now
+        {t.now}
         <IconBoxArrowUpRight width="1em" height="1em" />
       </a>
-      {showDates && <a class="btn btn-outline-light btn-lg" href="/about/#program-details--latest-news">See the dates</a>}
+      {showDates && <a class="btn btn-outline-light btn-lg" href={localizeHref(locale, '/about/#program-details--latest-news')}>{t.seeDates}</a>}
     </div>
   </div>
 </section>

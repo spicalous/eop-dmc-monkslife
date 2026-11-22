@@ -4,20 +4,45 @@ import ApplyFinale from '../../components/ApplyFinale.astro'
 import PageHeading from '../../components/PageHeading.astro'
 import StickyApply from '../../components/StickyApply.astro'
 import YouTube from '../../components/YouTube.astro'
+import { getLocale, pick } from '../../i18n/locales'
+import { localizeHref } from '../../i18n/routes'
+
+/*
+ * The podcast page in every language: src/pages/de/media/podcast.astro renders this same page at
+ * /de/media/podcast/. Each line of copy gives every language side by side.
+ */
+const locale = getLocale(Astro)
+
+const t = pick(locale, {
+  title: { en: 'Podcast - European Ordination Program', de: 'Podcast - Europäisches Ordinationsprogramm' },
+  description: {
+    en: 'A conversation about the European Ordination Program: what draws men to ordain, what the weeks of training are like, and what they take home.',
+    de: 'Ein Gespräch über das Europäische Ordinationsprogramm: was Männer zur Ordination bewegt, wie die Wochen der Ausbildung sind und was sie mit nach Hause nehmen.',
+  },
+  eyebrow: { en: 'European Ordination Program', de: 'Europäisches Ordinationsprogramm' },
+  headline: {
+    en: { before: 'The ', accent: 'podcast' },
+    de: { before: 'Der ', accent: 'Podcast' },
+  },
+  lead: {
+    en: 'A conversation about the European Ordination Program: what draws men to ordain, what the weeks of training are like, and what they take home.',
+    de: 'Ein Gespräch über das Europäische Ordinationsprogramm: was Männer zur Ordination bewegt, wie die Wochen der Ausbildung sind und was sie mit nach Hause nehmen. Das Gespräch ist auf Englisch.',
+  },
+  videoTitle: { en: 'European Ordination Program podcast', de: 'Podcast zum Europäischen Ordinationsprogramm' },
+  more: { en: 'See photos and films from past programs', de: 'Fotos und Filme vergangener Programme ansehen' },
+})
 ---
 
-<Base title="Podcast - European Ordination Program"
-  description="A conversation about the European Ordination Program: what draws men to ordain, what the weeks of training are like, and what they take home.">
+<Base title={t.title} description={t.description}>
   {/* The video is the page, so it opens on a dark band with the player in it rather than on a photo. */}
   <section class="iop-section iop-section-dark iop-page-top">
     <div class="container">
-      <PageHeading eyebrow="European Ordination Program">
-        <Fragment slot="headline">The <span>podcast</span></Fragment>
-        A conversation about the European Ordination Program: what draws men to ordain, what the weeks of training are
-        like, and what they take home.
+      <PageHeading eyebrow={t.eyebrow}>
+        <Fragment slot="headline">{t.headline.before}<span>{t.headline.accent}</span></Fragment>
+        {t.lead}
       </PageHeading>
-      <YouTube id="Di0Hrq2xk-Q" title="European Ordination Program podcast" />
-      <a class="iop-more" href="/media/">See photos and films from past programs</a>
+      <YouTube id="Di0Hrq2xk-Q" title={t.videoTitle} />
+      <a class="iop-more" href={localizeHref(locale, '/media/')}>{t.more}</a>
     </div>
   </section>
 

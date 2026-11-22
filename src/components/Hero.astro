@@ -4,6 +4,8 @@ import { Picture } from 'astro:assets'
 import PageHeading from './PageHeading.astro'
 import IconBoxArrowUpRight from './icons/IconBoxArrowUpRight.astro'
 import { FORM_LINK } from '../config/site'
+import { getLocale, pick } from '../i18n/locales'
+import { ui } from '../i18n/ui'
 
 interface Props {
   image: ImageMetadata
@@ -22,6 +24,7 @@ interface Props {
 }
 
 const { image, alt, widths = [640, 960, 1280, 1600], eyebrow, action, compact = false, shaded = false, bare = false } = Astro.props
+const t = pick(getLocale(Astro), ui.apply)
 ---
 
 {/* The photo a page opens on. The headline goes in the `headline` slot and the standfirst in the default one. */}
@@ -43,7 +46,7 @@ const { image, alt, widths = [640, 960, 1280, 1600], eyebrow, action, compact = 
     </PageHeading>
     <div class="iop-hero-actions">
       <a class="btn btn-primary btn-lg" href={FORM_LINK} target="_blank" rel="noopener noreferrer">
-        Apply now
+        {t.now}
         <IconBoxArrowUpRight width="1em" height="1em" />
       </a>
       <a class="btn btn-outline-light btn-lg" href={action.href}>{action.label}</a>

@@ -30,20 +30,17 @@ function sequence(count: number, template: (n: number) => string): ImageMetadata
 
 export interface Gallery {
   year: number
-  /** Describes the set as a whole; individual photos have no captions of their own. */
-  alt: string
+  /** The photos have no captions of their own, so Gallery.astro names each by its year and place in the set. */
   photos: ImageMetadata[]
 }
 
 export const galleries: Gallery[] = [
   {
     year: 2026,
-    alt: 'European Ordination Program 2026',
     photos: sequence(21, (n) => `2026/${String(n).padStart(2, '0')}.jpeg`),
   },
   {
     year: 2025,
-    alt: 'European Ordination Program 2025',
     photos: [
       '1754780415260-min.jpg',
       '1754780574722-min.jpg',
@@ -68,12 +65,10 @@ export const galleries: Gallery[] = [
   },
   {
     year: 2023,
-    alt: 'European Ordination Program 2023',
     photos: sequence(17, (n) => `2023/${n}.jpg`),
   },
   {
     year: 2022,
-    alt: 'European Ordination Program 2022',
     photos: [
       '1658050027481.jpg',
       '1658050028792.jpg',
@@ -102,7 +97,6 @@ export const galleries: Gallery[] = [
   },
   {
     year: 2019,
-    alt: 'European Ordination Program 2019',
     photos: sequence(10, (n) => `2019/misc/${n}.jpg`),
   },
 ]
