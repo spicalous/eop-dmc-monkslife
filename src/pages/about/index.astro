@@ -135,7 +135,7 @@ const t = pick(locale, {
       'A person who lives a simple life, has good health, has no contagious diseases, mental illnesses, or physical impairments',
       'A person who has no drug addictions or criminal records',
       'A written consent from a parent, guardian, spouse, or closest living relative is required for those who wish to join The European Ordination Program',
-      'Applicants requiring a guarantee letter for Europe must be vouched for by Dhammakaya Temple or one of its international branch temples i.e. by a monk or temple employee',
+      'Applicants requiring a guarantee letter for a visa for Europe or the UK must be vouched for by Dhammakaya Temple or one of its international branch temples i.e. by a monk or temple employee',
     ],
     de: [
       'Männlich, zwischen 18 und 70 Jahre alt',
@@ -143,7 +143,7 @@ const t = pick(locale, {
       'Ein einfacher Lebensstil, gute Gesundheit und keine ansteckenden Krankheiten, psychischen Erkrankungen oder körperlichen Beeinträchtigungen',
       'Keine Drogenabhängigkeit und keine Vorstrafen',
       'Für die Teilnahme am Europäischen Ordinationsprogramm ist die schriftliche Einwilligung eines Elternteils, Vormunds, Ehepartners oder nächsten lebenden Angehörigen erforderlich',
-      'Wer für Europa ein Garantieschreiben benötigt, muss vom Dhammakaya-Tempel oder einem seiner internationalen Zweigtempel empfohlen werden, also von einem Mönch oder Mitarbeiter des Tempels',
+      'Wer ein Garantieschreiben für ein Visum für Europa oder das Vereinigte Königreich benötigt, muss vom Dhammakaya-Tempel oder einem seiner internationalen Zweigtempel empfohlen werden, also von einem Mönch oder Mitarbeiter des Tempels',
     ],
   },
 
@@ -202,17 +202,16 @@ const t = pick(locale, {
   },
   arrivalButton: { en: 'Download chanting texts', de: 'Rezitationstexte herunterladen' },
   visaTitle: { en: 'Do you require a letter of guarantee for a visa?', de: 'Benötigen Sie ein Garantieschreiben für ein Visum?' },
-  /* The middle part links to the temple list further down the page. */
   visaText: {
     en: {
-      before: "If you require a letter from us to submit as part of your visa request, we ask you to find someone in our network of Dhammakaya temples who can vouch for you. This is our policy, because we want to prevent our program from being used as an excuse to stay in Europe illegally. If you don't know anyone in our network, you can ",
+      before: "If you require a letter from us to submit as part of your visa request, we ask you to find someone in our network of Dhammakaya temples who can vouch for you. This is our policy, because we want to prevent our program from being used as an excuse to stay in Europe or the UK illegally. If you don't know anyone in our network, you can ",
       link: 'find a Dhammakaya branch temple near you',
       after: ' and an interview can be arranged.',
     },
     de: {
-      before: 'Wenn Sie für Ihren Visumantrag ein Schreiben von uns benötigen, bitten wir Sie, jemanden in unserem Netzwerk von Dhammakaya-Tempeln zu finden, der für Sie bürgen kann. So verhindern wir, dass unser Programm als Vorwand für einen illegalen Aufenthalt in Europa genutzt wird. Wenn Sie niemanden in unserem Netzwerk kennen, können Sie ',
+      before: 'Wenn Sie für Ihren Visumantrag ein Schreiben von uns benötigen, bitten wir Sie, jemanden in unserem Netzwerk von Dhammakaya-Tempeln zu finden, der für Sie bürgen kann. So verhindern wir, dass unser Programm als Vorwand für einen illegalen Aufenthalt in Europa oder im Vereinigten Königreich genutzt wird. Wenn Sie niemanden in unserem Netzwerk kennen, können Sie ',
       link: 'einen Dhammakaya-Zweigtempel in Ihrer Nähe finden',
-      after: ', mit dem ein Gespräch vereinbart werden kann.',
+      after: ', mit dem ein Gespräch vereinbart werden kann. Die Liste der Zweigtempel ist auf Englisch.',
     },
   },
   monkTitle: { en: 'Are you already a monk?', de: 'Sind Sie bereits Mönch?' },
@@ -386,7 +385,7 @@ const temples = templesByCountry
         <div class="col">
           <article class="iop-note">
             <h3>{t.visaTitle}</h3>
-            <p>{t.visaText.before}<a href={`#${sections.temples}`}>{t.visaText.link}</a>{t.visaText.after}</p>
+            <p>{t.visaText.before}<a href="https://en.dhammakaya.net/branches/" hreflang={LOCALE_INFO.en.lang} target="_blank" rel="noopener noreferrer">{t.visaText.link}</a>{t.visaText.after}</p>
           </article>
         </div>
         <div class="col">
