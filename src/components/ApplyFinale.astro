@@ -23,7 +23,7 @@ const { title = t.finaleTitle, text = t.finaleText, showDates = false } = Astro.
     <h2>{title}</h2>
     <p>{text}</p>
     <div class="iop-finale-actions">
-      <a class="btn btn-light btn-lg" href={FORM_LINK} target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-light btn-lg" href={FORM_LINK[locale]} target="_blank" rel="noopener noreferrer">
         {t.now}
         <IconBoxArrowUpRight width="1em" height="1em" />
       </a>

@@ -24,7 +24,8 @@ interface Props {
 }
 
 const { image, alt, widths = [640, 960, 1280, 1600], eyebrow, action, compact = false, shaded = false, bare = false } = Astro.props
-const t = pick(getLocale(Astro), ui.apply)
+const locale = getLocale(Astro)
+const t = pick(locale, ui.apply)
 ---
 
 {/* The photo a page opens on. The headline goes in the `headline` slot and the standfirst in the default one. */}
@@ -45,7 +46,7 @@ const t = pick(getLocale(Astro), ui.apply)
       <slot />
     </PageHeading>
     <div class="iop-hero-actions">
-      <a class="btn btn-primary btn-lg" href={FORM_LINK} target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-primary btn-lg" href={FORM_LINK[locale]} target="_blank" rel="noopener noreferrer">
         {t.now}
         <IconBoxArrowUpRight width="1em" height="1em" />
       </a>

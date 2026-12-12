@@ -1,6 +1,9 @@
 import type { Localized } from '../i18n/locales'
 
-export const FORM_LINK = 'https://forms.gle/KxcHbeLUMkrtbVQ68'
+export const FORM_LINK: Localized<string> = {
+  en: 'https://forms.gle/KxcHbeLUMkrtbVQ68',
+  de: 'https://docs.google.com/forms/d/e/1FAIpQLSfPOlAdBPnHuEulhw09PO7_cnJI7gOMOt8rnQtuDwnLTWRsHg/viewform',
+}
 
 /** Appended to every page title, and used as the Open Graph site name. */
 export const SITE_NAME: Localized<string> = {

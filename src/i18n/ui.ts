@@ -43,8 +43,7 @@ export const ui = {
     finaleTitle: { en: 'Your path to inner peace starts here', de: 'Ihr Weg zu innerem Frieden beginnt\u00A0hier' },
     finaleText: {
       en: 'Pick your temple and send in your application today.',
-      /* Every Apply button opens the English form, so German readers are told before they reach it. */
-      de: 'Wählen Sie Ihren Tempel und bewerben Sie sich noch heute. Das Anmeldeformular ist auf Englisch.',
+      de: 'Wählen Sie Ihren Tempel und bewerben Sie sich noch heute.',
     },
     seeDates: { en: 'See the dates', de: 'Termine ansehen' },
     /* The no-break space keeps the count with its word when a narrow phone wraps the label. */

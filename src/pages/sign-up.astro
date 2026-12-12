@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro'
 import { getLocale, pick } from '../i18n/locales'
 
-/*
- * The sign-up page in every language: src/pages/de/sign-up.astro renders this same page at /de/sign-up/.
- * The form itself is the English one in every language.
- */
-const t = pick(getLocale(Astro), {
+const locale = getLocale(Astro)
+const formSrc = {
+  en: 'https://docs.google.com/forms/d/e/1FAIpQLSfoLKsMTvL3W-oR4m6NXAuN77m2G9r2S-D_nVVtWNFJZwRocA/viewform',
+  de: 'https://docs.google.com/forms/d/e/1FAIpQLSfPOlAdBPnHuEulhw09PO7_cnJI7gOMOt8rnQtuDwnLTWRsHg/viewform?embedded=true',
+}[locale]
+
+const t = pick(locale, {
   title: { en: 'Sign up - European Ordination Program', de: 'Anmeldung - Europäisches Ordinationsprogramm' },
   description: {
     en: 'Apply for the European Ordination Program and download the chanting texts you will need to memorise before the ordination ceremony.',
@@ -15,7 +17,7 @@ const t = pick(getLocale(Astro), {
   heading: { en: 'Sign up', de: 'Anmeldung' },
   intro: {
     en: 'Fill out the form below to enter into the program',
-    de: 'Füllen Sie das folgende Formular aus, um sich für das Programm anzumelden. Das Formular ist auf Englisch.',
+    de: 'Füllen Sie das folgende Formular aus, um sich für das Programm anzumelden.',
   },
   formTitle: { en: 'Ordination program application form', de: 'Anmeldeformular für das Ordinationsprogramm' },
   loading: { en: 'Loading...', de: 'Wird geladen …' },
@@ -38,12 +40,9 @@ const t = pick(getLocale(Astro), {
     </p>
     -->
     <p>{t.intro}</p>
-    <!--
-    <p><a id="english-form-link" href="javascript:void(0);">en</a> | <a id="german-form-link" href="javascript:void(0);">de</a></p>
-    -->
     <iframe
       id="sign-up-form"
-      src="https://docs.google.com/forms/d/e/1FAIpQLSfoLKsMTvL3W-oR4m6NXAuN77m2G9r2S-D_nVVtWNFJZwRocA/viewform"
+      src={formSrc}
       title={t.formTitle}
       width="100%" height="480" loading="lazy" style="border: 0"
     >{t.loading}</iframe>
@@ -57,13 +56,4 @@ const t = pick(getLocale(Astro), {
       -->
     </ul>
   </div>
-  {/* The language links are commented out above, so these listeners only attach once they are restored. */}
-  <script>
-    document.querySelector('#english-form-link')?.addEventListener('click', () => {
-      document.querySelector('#sign-up-form')?.setAttribute('src', 'https://docs.google.com/forms/d/e/1FAIpQLSfoLKsMTvL3W-oR4m6NXAuN77m2G9r2S-D_nVVtWNFJZwRocA/viewform')
-    })
-    document.querySelector('#german-form-link')?.addEventListener('click', () => {
-      document.querySelector('#sign-up-form')?.setAttribute('src', 'https://docs.google.com/forms/d/e/1FAIpQLSfPOlAdBPnHuEulhw09PO7_cnJI7gOMOt8rnQtuDwnLTWRsHg/viewform?embedded=true')
-    })
-  </script>
 </Base>
