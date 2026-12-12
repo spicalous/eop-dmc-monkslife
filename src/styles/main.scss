@@ -3,6 +3,7 @@
 // component of its own. Everything else is styled in the <style> block of the
 // component, layout or page that uses it.
 
+@use "global/applications";
 @use "global/buttons";
 @use "global/links";
 @use "global/section";

@@ -5,6 +5,8 @@ export const FORM_LINK: Localized<string> = {
   de: 'https://docs.google.com/forms/d/e/1FAIpQLSfPOlAdBPnHuEulhw09PO7_cnJI7gOMOt8rnQtuDwnLTWRsHg/viewform',
 }
 
+export const APPLICATIONS_CLOSED_TIME_ZONES = ['Asia/Dhaka', 'Asia/Dacca']
+
 /** Appended to every page title, and used as the Open Graph site name. */
 export const SITE_NAME: Localized<string> = {
   en: 'European Ordination Program',

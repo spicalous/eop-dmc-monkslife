@@ -40,10 +40,11 @@ const name = ordination.name[locale]
     </ul>
   </div>
 
-  <a class="btn btn-primary iop-card-apply" href={FORM_LINK[locale]} target="_blank" rel="noopener noreferrer">
+  <a class="btn btn-primary iop-card-apply if-applications-open" href={FORM_LINK[locale]} target="_blank" rel="noopener noreferrer">
     {t.forTemple(name)}
     <IconBoxArrowUpRight width="1em" height="1em" />
   </a>
+  <p class="iop-card-closed if-applications-closed">{t.closed}</p>
 </article>
 
 <style lang="scss">
@@ -189,5 +190,17 @@ const name = ordination.name[locale]
     justify-content: center;
     gap: 0.5rem;
     margin-top: auto;
+  }
+
+  /* Sits at the foot of the card where the Apply button would. */
+  .iop-card-closed {
+    margin: auto 0 0;
+    padding: 0.6rem 1rem;
+    border-radius: $iop-radius-sm;
+    background-color: $iop-panel;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--bs-secondary-color);
   }
 </style>

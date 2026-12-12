@@ -50,6 +50,11 @@ export const ui = {
     stickyLabel: { en: 'Summer 2027 · 4\u00A0temples', de: 'Sommer 2027 · 4\u00A0Tempel' },
     /* The bar shares a phone's width with its label, which leaves no room for "Jetzt bewerben". */
     stickyButton: { en: 'Apply now', de: 'Bewerben' },
+    /* Takes the place of the Apply buttons where applications are closed: see config/site.ts. */
+    closed: {
+      en: 'We are currently not accepting applications from your region.',
+      de: 'Derzeit nehmen wir keine Bewerbungen aus Ihrer Region an.',
+    },
   },
 
   ordination: {

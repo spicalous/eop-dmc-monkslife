@@ -1,0 +1,9 @@
+// Base.astro marks the page `applications-closed` for a visitor in one of the time zones listed in
+// config/site.ts. There every Apply link, marked `if-applications-open`, gives way to a notice
+// marked `if-applications-closed`; everywhere else, and with scripts off, the notice stays hidden.
+// The !important beats the `display` a component gives its own buttons, which scoping makes more specific.
+
+html:not(.applications-closed) .if-applications-closed,
+.applications-closed .if-applications-open {
+  display: none !important;
+}

@@ -8,8 +8,7 @@ const locale = getLocale(Astro)
 const t = pick(locale, ui.apply)
 ---
 
-{/* Below md the nav's Apply button is folded away, so this follows the reader between the hero and the finale. */}
-<div class="iop-sticky-apply d-md-none">
+<div class="iop-sticky-apply d-md-none if-applications-open">
   <span>{t.stickyLabel}</span>
   <a class="btn btn-primary" href={FORM_LINK[locale]} target="_blank" rel="noopener noreferrer">
     {t.stickyButton}
